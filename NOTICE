@@ -1,0 +1,48 @@
+CreativeCR Workspace (creativecr.es)
+Copyright (c) 2026 CreativeCR
+
+Licensed under either of:
+- MIT License (LICENSE-MIT)
+- Apache License, Version 2.0 (LICENSE-APACHE)
+at your option.
+
+================================================================================
+Vendored Core Office Engines
+================================================================================
+CreativeCR Workspace embeds the following local-first Rust office engines in
+./vendor/ unmodified as separate Cargo workspaces:
+
+- vendor/wordcraft (WordCraft v0.18.1 -> Yigüirro)
+- vendor/gridcraft (GridCraft v0.20.0 -> Hormiga)
+- vendor/deckcraft (DeckCraft v0.20.0 -> Tucán)
+
+Copyright (c) 2026 ArtCraft Team and contributors.
+Licensed under the MIT License or the Apache License, Version 2.0
+(see vendor/*/LICENSE-MIT, vendor/*/LICENSE-APACHE, and vendor/*/NOTICE).
+
+Trademark Notice:
+The ArtCraft name, wordmark, and logos located in upstream vendor/*/docs/brand/
+are trademarks of the ArtCraft Team and are NOT open source. CreativeCR Workspace
+does not use, reference, or distribute ArtCraft brand artwork in its UI or
+packaged builds; it uses CreativeCR's own iconography in src/assets/icons/.
+
+================================================================================
+Bundled Fonts (SIL Open Font License 1.1)
+================================================================================
+The ./fonts/ directory bundles the following typefaces under SIL OFL 1.1:
+- Inter (Inter-Regular.ttf, Inter-Medium.ttf, Inter-SemiBold.ttf) — fonts/OFL-Inter.txt
+- JetBrains Mono (JetBrainsMono-Regular.ttf) — fonts/OFL-JetBrainsMono.txt
+- Source Sans 3 (SourceSans3-*.ttf) — fonts/OFL-SourceSans3.txt
+- Source Serif 4 (SourceSerif4-*.ttf) — fonts/OFL-SourceSerif4.txt
+
+================================================================================
+Third-Party Dependencies
+================================================================================
+- Transitive Rust media decoder: `symphonia` (used unmodified via
+  `deckcraft-media`) is licensed under the Mozilla Public License 2.0 (MPL-2.0).
+- Frontend libraries:
+  - React & ReactDOM — MIT License
+  - Tauri v2 — MIT OR Apache-2.0
+  - Apache ECharts — Apache License, Version 2.0
+  - cmdk — MIT License
+  - Zustand — MIT License

@@ -1,0 +1,25 @@
+{
+  "name": "Tyhco — Suite Ofimática CreativeCR",
+  "short_name": "Tyhco",
+  "description": "Suite ofimática 100 % local-first y online de CreativeCR: Yigüirro (documentos), Hormiga (hojas de cálculo), Tucán (presentaciones) y Tablero de Misión.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "lang": "es-CR",
+  "background_color": "#EFECE6",
+  "theme_color": "#F6F4EF",
+  "icons": [
+    {
+      "src": "/tyhco-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/tyhco-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

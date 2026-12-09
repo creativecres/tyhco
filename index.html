@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tyhco — Suite Ofimática Local-First y Online de CreativeCR</title>
+    <meta
+      name="description"
+      content="Tyhco es la suite ofimática local-first de CreativeCR: documentos, hojas de cálculo, presentaciones y tableros BI en español, gratis y sin nube forzada."
+    />
+    <meta
+      name="keywords"
+      content="Tyhco, CreativeCR, suite ofimática local-first, procesador de texto, hojas de cálculo, presentaciones, Yigüirro, Hormiga, Tucán, Colibrí, Tablero de Misión, WebAssembly, Tauri, Costa Rica, offline"
+    />
+    <meta name="author" content="CreativeCR" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="google-site-verification" content="x47619GTrfklAd_YtATIn2NJV2ylv87wc2IBSvXrwA8" />
+    <meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#11151D" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://tyhco.creativecr.es/" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/tyhco.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/tyhco-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/tyhco-192.png" />
+    <link rel="apple-touch-icon" href="/tyhco-180.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tyhco — CreativeCR" />
+    <meta property="og:locale" content="es_CR" />
+    <meta property="og:url" content="https://tyhco.creativecr.es/" />
+    <meta property="og:title" content="Tyhco — Suite Ofimática Local-First y Online de CreativeCR" />
+    <meta
+      property="og:description"
+      content="Documentos (Yigüirro), hojas de cálculo (Hormiga), presentaciones (Tucán) y Tablero de Misión en una sola estación soberana, privada y en español."
+    />
+    <meta property="og:image" content="https://tyhco.creativecr.es/og-tyhco.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="Tyhco — La oficina libre de Costa Rica (Yigüirro, Hormiga, Tucán y Tablero de Misión)" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tyhco — Suite Ofimática Local-First y Online de CreativeCR" />
+    <meta
+      name="twitter:description"
+      content="Suite ofimática 100 % local-first con Yigüirro, Hormiga, Tucán y Tablero de Misión. Gratis, en español y sin rastreo."
+    />
+    <meta name="twitter:image" content="https://tyhco.creativecr.es/og-tyhco.png" />
+
+    <!-- Structured Data (Schema.org) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Tyhco — Suite Ofimática CreativeCR",
+        "alternateName": "Tyhco Office",
+        "url": "https://tyhco.creativecr.es/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web, Windows 10, Windows 11",
+        "inLanguage": "es",
+        "license": "https://opensource.org/licenses/MIT",
+        "softwareVersion": "0.1.0",
+        "description": "Suite ofimática 100 % local-first y online creada en Costa Rica por CreativeCR. Incluye Yigüirro (.docx, .odt, .md, .pdf), Hormiga (.xlsx, .ods, .csv), Tucán (.pptx, .deckcraft), Colibrí BI y Tablero de Misión con autoguardado sin pérdida, fuentes SIL OFL locales, corrector SymSpell ES/EN, traducción local y dictado por voz.",
+        "featureList": [
+          "Yigüirro: procesador de textos con papeles SVG locales, SymSpell ES/EN, traducción local y dictado por voz",
+          "Hormiga: hojas de cálculo con más de 500 funciones y gráficos locales",
+          "Tucán: presentaciones vectoriales con vista de presentador",
+          "Colibrí BI: informes y tableros de indicadores",
+          "Tablero de Misión: pizarra espacial con generación de informes",
+          "Autoguardado binario silencioso en IndexedDB y disco local"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "CreativeCR",
+          "url": "https://creativecr.es/"
+        }
+      }
+    </script>
+
+    <!-- CSS crítico del prerender estático (React lo reemplaza al montar) -->
+    <style>
+      :root { color-scheme: light; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        background: #f6f4ef;
+        color: #26262b;
+        line-height: 1.55;
+      }
+      .pr-tricolor { display: flex; height: 5px; }
+      .pr-tricolor span { flex: 1; }
+      .pr-wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+      .pr-header { background: #efece6; border-bottom: 1px solid #d8d4c8; }
+      .pr-nav { display: flex; align-items: center; gap: 18px; padding: 14px 0; flex-wrap: wrap; }
+      .pr-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; color: #26262b; text-decoration: none; margin-right: auto; }
+      .pr-brand img { width: 30px; height: 30px; }
+      .pr-brand small { font-weight: 500; color: #6b675c; }
+      .pr-nav a { color: #4a473f; text-decoration: none; font-size: 14.5px; }
+      .pr-nav a:hover { color: #26262b; text-decoration: underline; }
+      .pr-cta {
+        background: #26262b; color: #f6f4ef !important; padding: 8px 16px;
+        border-radius: 8px; font-weight: 600;
+      }
+      .pr-hero { padding: 56px 0 40px; }
+      .pr-eyebrow {
+        font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase;
+        color: #0a7a52; font-weight: 700; margin: 0 0 14px;
+      }
+      .pr-hero h1 { font-size: clamp(28px, 4.6vw, 44px); line-height: 1.15; margin: 0 0 18px; max-width: 22em; }
+      .pr-lead { font-size: 17px; color: #4a473f; max-width: 46em; margin: 0 0 26px; }
+      .pr-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+      .pr-btn {
+        display: inline-block; padding: 12px 20px; border-radius: 10px;
+        font-weight: 600; font-size: 15px; text-decoration: none;
+        border: 1px solid #c8c3b4; color: #26262b; background: #fff;
+      }
+      .pr-btn.primary { background: #26262b; color: #f6f4ef; border-color: #26262b; }
+      .pr-section { padding: 34px 0; border-top: 1px solid #e2ded2; }
+      .pr-section h2 { font-size: clamp(21px, 3vw, 28px); margin: 0 0 8px; }
+      .pr-section > p { color: #4a473f; max-width: 48em; }
+      .pr-modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 20px; }
+      .pr-mod { background: #fff; border: 1px solid #e2ded2; border-radius: 12px; padding: 18px; }
+      .pr-mod h3 { margin: 0 0 6px; font-size: 17px; }
+      .pr-mod p { margin: 0; font-size: 14px; color: #5a564b; }
+      .pr-mod .pr-fmt { display: block; margin-top: 8px; font-size: 12px; color: #8a8578; font-family: ui-monospace, Consolas, monospace; }
+      .pr-downloads { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+      .pr-downloads a { color: #0a5aa8; font-weight: 600; }
+      .pr-share {
+        display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap;
+        margin-top: 18px; padding: 14px 18px;
+        background: #efece6; border: 1px solid #d8d4c8; border-radius: 10px;
+      }
+      .pr-share-label { font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6b675c; }
+      .pr-share a { font-size: 13.5px; font-weight: 700; text-decoration: none; }
+      .pr-share a:hover { text-decoration: underline; }
+      .pr-share .x { color: #1f1f23; }
+      .pr-share .wa { color: #0a7a52; }
+      .pr-share .li { color: #0a5aa8; }
+      .pr-share .tg { color: #2d7dd2; }
+      .pr-share .fb { color: #4a5aa8; }
+      .pr-share .sep { color: #c8c3b4; }
+      .pr-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 22px; }
+      .pr-stat { background: #efece6; border-radius: 10px; padding: 14px; }
+      .pr-stat b { display: block; font-size: 17px; }
+      .pr-stat span { font-size: 12.5px; color: #6b675c; }
+      .pr-hollerith {
+        background: #11151d; border-radius: 16px; padding: 34px 30px;
+        color: #e8e6df; margin: 10px 0;
+      }
+      .pr-hollerith .pr-eyebrow { color: #ffb000; }
+      .pr-hollerith h2 { color: #f6f4ef; margin: 0 0 10px; font-size: clamp(20px, 3vw, 27px); }
+      .pr-hollerith p { color: #b6b2a4; max-width: 52em; margin: 0 0 18px; font-size: 14.5px; }
+      .pr-hollerith code { color: #ffd76a; font-size: 13px; }
+      .pr-card-wrap { overflow-x: auto; }
+      .pr-card { display: block; width: 100%; min-width: 480px; height: auto; }
+      .pr-hollerith .pr-footnote { font-size: 12.5px; color: #8a8578; margin: 12px 0 0; }
+      footer.pr-footer {
+        border-top: 1px solid #d8d4c8; margin-top: 20px; padding: 26px 0 40px;
+        font-size: 13.5px; color: #6b675c;
+      }
+      .pr-footer a { color: #0a5aa8; text-decoration: none; margin-right: 18px; }
+      .pr-footer a:hover { text-decoration: underline; }
+      @media (max-width: 640px) {
+        .pr-nav { gap: 12px; }
+        .pr-brand small { display: none; }
+        .pr-hero { padding: 34px 0 26px; }
+        .pr-hollerith { padding: 22px 16px; }
+        .pr-card { min-width: 380px; }
+        .pr-downloads a { display: inline-block; padding: 8px 0; }
+        .pr-btn { padding: 13px 20px; }
+      }
+      @media (min-width: 2200px) {
+        .pr-wrap { max-width: 1280px; }
+        .pr-lead, .pr-section > p { font-size: 18px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <!-- Prerender estático para SEO y arranque percibido: React reemplaza este
+           contenido al montar la aplicación. Mantener sincronizado con
+           src/shell/LandingView.tsx -->
+      <div class="pr-root" itemscope itemtype="https://schema.org/WebSite">
+        <meta itemprop="name" content="Tyhco — Suite Ofimática CreativeCR" />
+        <meta itemprop="url" content="https://tyhco.creativecr.es/" />
+        <header class="pr-header">
+          <div class="pr-tricolor" aria-hidden="true">
+            <span style="background:#00a8ff"></span>
+            <span style="background:#00e599"></span>
+            <span style="background:#ffb000"></span>
+            <span style="background:#9d4edd"></span>
+            <span style="background:#ff5a36"></span>
+          </div>
+          <nav class="pr-wrap pr-nav" aria-label="Navegación principal">
+            <a class="pr-brand" href="#inicio">
+              <img src="/tyhco-32.png" alt="Logotipo de Tyhco" width="30" height="30" />
+              <span>Tyhco <small>· CreativeCR</small></span>
+            </a>
+            <a href="#por-que-tyhco">Por qué Tyhco</a>
+            <a href="#estacion-hollerith">Tarjeta Hollerith</a>
+            <a href="#programas">Programas</a>
+            <a href="#descargas">Descargas</a>
+            <a class="pr-cta" href="/releases/Tyhco_0.1.0_x64-setup.exe">Descargar gratis</a>
+          </nav>
+        </header>
+
+        <main class="pr-wrap">
+          <section class="pr-hero" id="inicio">
+            <p class="pr-eyebrow">Suite ofimática local-first y online · Costa Rica</p>
+            <h1>Tyhco: la suite ofimática libre — escribe, calcula y presenta sin depender de la nube.</h1>
+            <p class="pr-lead">
+              <strong>Tyhco</strong> es la suite ofimática libre de CreativeCR: reúne cinco herramientas de
+              oficina inspiradas en la fauna de Costa Rica en una sola estación. <strong>Escribe</strong>
+              documentos, <strong>calcula</strong> en hojas y <strong>presenta</strong> con cámara
+              espacial desde tyhco.creativecr.es — con autoguardado sin pérdida, corrector ortográfico
+              SymSpell en español e inglés, dictado por voz, traducción local y fuentes SIL OFL
+              integradas. También puedes descargar la suite completa para Windows, sin suscripciones,
+              sin telemetría y sin nube forzada.
+            </p>
+            <div class="pr-actions">
+              <a class="pr-btn primary" href="/releases/Tyhco_0.1.0_x64-setup.exe">Descargar para Windows</a>
+              <a class="pr-btn" href="#programas">Ver los 5 programas</a>
+            </div>
+            <div class="pr-stats">
+              <div class="pr-stat"><b>5 módulos</b><span>Online y descarga modular</span></div>
+              <div class="pr-stat"><b>0 nube forzada</b><span>Archivos siempre en tus manos</span></div>
+              <div class="pr-stat"><b>Autoguardado</b><span>Respaldo sin pérdida</span></div>
+              <div class="pr-stat"><b>Rust + WASM</b><span>Motores nativos veloces</span></div>
+            </div>
+          </section>
+
+          <section class="pr-section" id="programas">
+            <h2>Cinco programas, una sola estación</h2>
+            <p>
+              Cada módulo de Tyhco abre y exporta formatos de oficina estándar, funciona en el
+              navegador y también como aplicación de escritorio para Windows. Comparten la misma
+              estación de control, la misma paleta de comandos (Ctrl+K) y el mismo sistema de
+              autoguardado, de modo que aprender uno es aprenderlos todos.
+            </p>
+            <div class="pr-modules">
+              <article class="pr-mod">
+                <h3>Yigüirro</h3>
+                <p>Procesador de textos para cartas, informes y documentos largos. Incluye papeles regionales, corrector SymSpell en español e inglés, dictado por voz, traducción local y conversión de PDF a documento editable.</p>
+                <span class="pr-fmt">.docx · .odt · .md · .pdf</span>
+              </article>
+              <article class="pr-mod">
+                <h3>Hormiga</h3>
+                <p>Hojas de cálculo con más de 500 funciones compatibles, formato condicional, filtros y gráficos generados en local — pensada para presupuestos, inventarios y análisis sin fricción.</p>
+                <span class="pr-fmt">.xlsx · .ods · .csv</span>
+              </article>
+              <article class="pr-mod">
+                <h3>Tucán</h3>
+                <p>Presentaciones vectoriales con lienzo espacial: organiza escenas, graba recorridos de cámara con transiciones y proyecta con vista de presentador y modo de ensayo.</p>
+                <span class="pr-fmt">.pptx · .deckcraft</span>
+              </article>
+              <article class="pr-mod">
+                <h3>Colibrí BI</h3>
+                <p>Informes y tableros de indicadores conectados a tus datos CSV o JSON. Gráficos, KPIs y narrativa visual sin enviar una sola fila a ningún servidor.</p>
+                <span class="pr-fmt">.ccrbi.json · .csv</span>
+              </article>
+              <article class="pr-mod">
+                <h3>Tablero de Misión</h3>
+                <p>Pizarra espacial infinita para mapas, diagramas, tarjetas y notas. Genera informes estructurados directamente desde el contenido del lienzo.</p>
+                <span class="pr-fmt">.ccrboard.json · .svg</span>
+              </article>
+            </div>
+          </section>
+
+          <section class="pr-section" id="estacion-hollerith" style="border-top:none;padding-top:10px">
+            <div class="pr-hollerith">
+              <p class="pr-eyebrow">Estación de control · Tarjeta IBM 029</p>
+              <h2>Perfora tu código de acceso_</h2>
+              <p>
+                Codificación Hollerith auténtica columna por columna. Alimenta el lector con
+                <code>TYHCO</code>, <code>YIGUIRRO</code>, <code>HORMIGA</code>, <code>TUCAN</code>,
+                <code>COLIBRI</code>, <code>TABLERO</code> o <code>APOLLO 11</code> para lanzar
+                cada módulo directo desde la tarjeta.
+              </p>
+              <div class="pr-card-wrap">
+                <svg class="pr-card" viewBox="0 0 640 240" role="img" aria-label="Tarjeta perforada TYHCO · CR-029">
+                  <defs>
+                    <clipPath id="cardcut"><rect x="4" y="4" width="632" height="232" rx="8"/></clipPath>
+                  </defs>
+                  <rect x="4" y="4" width="632" height="232" rx="8" fill="#e8d9a6"/>
+                  <rect x="4" y="4" width="632" height="30" fill="#dfd09e" clip-path="url(#cardcut)"/>
+                  <text x="18" y="24" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#6b5a33" letter-spacing="2">TYHCO · CR-029 — TARJETA DE COMANDO</text>
+                  <g font-family="ui-monospace,Consolas,monospace" font-size="10" fill="#8a7647">
+                    <text x="14" y="52">12</text><text x="14" y="72">11</text><text x="16" y="92">0</text>
+                    <text x="16" y="112">1</text><text x="16" y="132">2</text><text x="16" y="152">3</text>
+                    <text x="16" y="172">4</text><text x="16" y="192">5</text><text x="16" y="212">6</text>
+                    <text x="16" y="228">7-9</text>
+                  </g>
+                  <g id="cols">
+                    <!-- N: 11+5 · I: 12+9 · D: 11+4 · O: 11+6 (patrón decorativo) -->
+                    <g fill="#8a7647">
+                      <rect x="60" y="45" width="16" height="8" rx="1"/><rect x="60" y="65" width="16" height="8" rx="1"/><rect x="60" y="85" width="16" height="8" rx="1"/><rect x="60" y="105" width="16" height="8" rx="1"/><rect x="60" y="125" width="16" height="8" rx="1"/><rect x="60" y="145" width="16" height="8" rx="1"/><rect x="60" y="165" width="16" height="8" rx="1"/><rect x="60" y="185" width="16" height="8" rx="1"/><rect x="60" y="205" width="16" height="8" rx="1"/>
+                      <rect x="88" y="45" width="16" height="8" rx="1"/><rect x="88" y="65" width="16" height="8" rx="1"/><rect x="88" y="85" width="16" height="8" rx="1"/><rect x="88" y="105" width="16" height="8" rx="1"/><rect x="88" y="125" width="16" height="8" rx="1"/><rect x="88" y="145" width="16" height="8" rx="1"/><rect x="88" y="165" width="16" height="8" rx="1"/><rect x="88" y="185" width="16" height="8" rx="1"/><rect x="88" y="205" width="16" height="8" rx="1"/>
+                      <rect x="116" y="45" width="16" height="8" rx="1"/><rect x="116" y="65" width="16" height="8" rx="1"/><rect x="116" y="85" width="16" height="8" rx="1"/><rect x="116" y="105" width="16" height="8" rx="1"/><rect x="116" y="125" width="16" height="8" rx="1"/><rect x="116" y="145" width="16" height="8" rx="1"/><rect x="116" y="165" width="16" height="8" rx="1"/><rect x="116" y="185" width="16" height="8" rx="1"/><rect x="116" y="205" width="16" height="8" rx="1"/>
+                      <rect x="144" y="45" width="16" height="8" rx="1"/><rect x="144" y="65" width="16" height="8" rx="1"/><rect x="144" y="85" width="16" height="8" rx="1"/><rect x="144" y="105" width="16" height="8" rx="1"/><rect x="144" y="125" width="16" height="8" rx="1"/><rect x="144" y="145" width="16" height="8" rx="1"/><rect x="144" y="165" width="16" height="8" rx="1"/><rect x="144" y="185" width="16" height="8" rx="1"/><rect x="144" y="205" width="16" height="8" rx="1"/>
+                    </g>
+                    <g fill="#4a3d20">
+                      <rect x="60" y="65" width="16" height="8" rx="1"/><rect x="60" y="185" width="16" height="8" rx="1"/>
+                      <rect x="88" y="45" width="16" height="8" rx="1"/><rect x="88" y="205" width="16" height="8" rx="1"/>
+                      <rect x="116" y="65" width="16" height="8" rx="1"/><rect x="116" y="165" width="16" height="8" rx="1"/>
+                      <rect x="144" y="65" width="16" height="8" rx="1"/><rect x="144" y="205" width="16" height="8" rx="1"/>
+                    </g>
+                    <text x="60" y="236" font-family="ui-monospace,Consolas,monospace" font-size="10" fill="#6b5a33">N</text>
+                    <text x="92" y="236" font-family="ui-monospace,Consolas,monospace" font-size="10" fill="#6b5a33">I</text>
+                    <text x="118" y="236" font-family="ui-monospace,Consolas,monospace" font-size="10" fill="#6b5a33">D</text>
+                    <text x="146" y="236" font-family="ui-monospace,Consolas,monospace" font-size="10" fill="#6b5a33">O</text>
+                    <line x1="40" y1="40" x2="40" y2="226" stroke="#c9b982" stroke-width="1"/>
+                  </g>
+                  <text x="400" y="140" font-family="ui-monospace,Consolas,monospace" font-size="15" fill="#6b5a33" letter-spacing="3">LECTOR ÓPTICO · CREATIVECR</text>
+                </svg>
+              </div>
+              <p class="pr-footnote">
+                Prueba escribir un carácter sin código Hollerith, como ^ o ~: perfora toda la
+                columna y atasca el lector mecánico.
+              </p>
+            </div>
+          </section>
+
+          <section class="pr-section" id="por-que-tyhco">
+            <h2>¿Por qué la suite se llama Tyhco?</h2>
+            <p>
+              Tyhco reúne las iniciales de las herramientas que conviven bajo un mismo techo —Tucán,
+              Yigüirro, Hormiga, Colibrí y el Tablero de Misión— y, al pronunciarse «tico», rinde
+              homenaje al ingenio costarricense que da vida a esta fauna digital. Es un espacio
+              ordenado donde tus textos, hojas de cálculo, presentaciones, tableros BI y pizarras
+              conversan en formatos abiertos (.docx, .xlsx, .pptx, .pdf) bajo tu control absoluto.
+            </p>
+            <p>
+              Arquitectura 100 % local-first: motores Rust compilados a WebAssembly y escritorio
+              Tauri v2, tipografía curada Space Grotesk / Plus Jakarta Sans / JetBrains Mono y
+              recuperación automática en IndexedDB y disco.
+            </p>
+          </section>
+
+          <section class="pr-section" id="como-funciona">
+            <h2>Qué puedes hacer con la suite</h2>
+            <p>
+              Con Tyhco escribe cartas, informes y documentos formales con plantillas de papel
+              regionales y exportación directa a PDF y DOCX. Calcula presupuestos, inventarios y
+              proyecciones en Hormiga con más de 500 funciones de hoja de cálculo compatibles con
+              Excel. Presenta tus ideas en Tucán con un lienzo espacial que graba recorridos de cámara
+              y transiciones cinematográficas entre escenas. Y organiza proyectos completos en el
+              Tablero de Misión: mapas, diagramas y tarjetas que se convierten en informes listos para
+              compartir.
+            </p>
+            <p>
+              Todo funciona también sin conexión: tras la primera visita, la aplicación completa queda
+              instalada en tu navegador como una PWA, y los documentos se guardan de forma continua en
+              tu equipo. Si cierras la pestaña por accidente, el autoguardado y el historial de
+              versiones te devuelven al punto exacto donde quedaste.
+            </p>
+          </section>
+
+          <section class="pr-section" id="privacidad">
+            <h2>Privacidad real, no promesa</h2>
+            <p>
+              A diferencia de las suites en la nube, Tyhco no necesita tu cuenta, tu correo ni tus
+              documentos. Nada se sube a servidores de terceros: la escritura, el cálculo, la
+              corrección ortográfica, el dictado por voz y la traducción ocurren dentro de tu
+              navegador o de la aplicación de escritorio. No hay anuncios, no hay analítica oculta y
+              no hay planes de pago: la suite es libre, gratuita y de código auditable — puedes
+              trabajar sin depender de la nube ni de cuentas externas.
+            </p>
+          </section>
+
+          <section class="pr-section" id="preguntas">
+            <h2>Preguntas frecuentes</h2>
+            <h3>¿Tyhco es gratis?</h3>
+            <p>
+              Sí. La suite completa —en línea y los instaladores de Windows— es gratuita y sin
+              suscripciones. No existe una versión de pago ni funciones bloqueadas.
+            </p>
+            <h3>¿Puedo abrir archivos de Word, Excel y PowerPoint?</h3>
+            <p>
+              Sí. Yigüirro abre .docx, .odt y .md; Hormiga abre .xlsx, .ods y .csv; y Tucán abre
+              .pptx. Todos los módulos exportan además a formatos compatibles como PDF, HTML y
+              Markdown.
+            </p>
+            <h3>¿Funciona sin internet?</h3>
+            <p>
+              Sí. La primera visita instala la aplicación en el navegador; a partir de ahí puedes
+              trabajar completamente offline. En Windows, los instaladores de escritorio funcionan
+              siempre sin conexión.
+            </p>
+            <h3>¿Dónde se guardan mis documentos?</h3>
+            <p>
+              En tu equipo: IndexedDB en el navegador y el disco local en la app de escritorio. Tyhco
+              no envía tus archivos a ninguna nube salvo que tú decidas moverlos.
+            </p>
+          </section>
+
+          <section class="pr-section" id="descargas">
+            <h2>Descargas para Windows</h2>
+            <p>
+              Instala la suite completa o solo el módulo que necesitas. Los instaladores modulares
+              comparten un mismo motor Tyhco: instalar varios no duplica espacio ni descargas, y cada
+              acceso directo abre su programa en modo independiente. Si detectas los cinco módulos
+              instalados, el acceso de la Suite Completa se habilita automáticamente.
+            </p>
+            <div class="pr-downloads">
+              <a href="/releases/Tyhco_0.1.0_x64-setup.exe">Tyhco Suite completa — instalador NSIS (84 MB)</a>
+              <a href="/releases/Tyhco_0.1.0_x64_en-US.msi">Tyhco Suite completa — paquete MSI (99 MB)</a>
+              <a href="/releases/Tyhco-Yiguirro-0.1.0-win-x64-setup.exe">Yigüirro — instalador modular</a>
+              <a href="/releases/Tyhco-Hormiga-0.1.0-win-x64-setup.exe">Hormiga — instalador modular</a>
+              <a href="/releases/Tyhco-Tucan-0.1.0-win-x64-setup.exe">Tucán — instalador modular</a>
+              <a href="/releases/Tyhco-Colibri-0.1.0-win-x64-setup.exe">Colibrí BI — instalador modular</a>
+              <a href="/releases/Tyhco-Tablero-0.1.0-win-x64-setup.exe">Tablero de Misión — instalador modular</a>
+            </div>
+          </section>
+          <section class="pr-section" id="compartir">
+            <h2>Comparte la suite</h2>
+            <p>
+              Si Tyhco te sirve, cuéntaselo a quien también necesita una oficina libre: comparte el
+              enlace en tu red favorita y ayuda a que la suite crezca.
+            </p>
+            <div class="pr-share">
+              <span class="pr-share-label">Compartir Tyhco:</span>
+              <a
+                class="x"
+                href="https://x.com/intent/post?text=Tyhco%20%E2%80%94%20la%20suite%20ofim%C3%A1tica%20libre%20de%20Costa%20Rica%2C%20local-first%20y%20gratis%3A%20https%3A%2F%2Ftyhco.creativecr.es%2F"
+                rel="noopener"
+                target="_blank"
+              >X (Twitter)</a>
+              <span class="sep">·</span>
+              <a
+                class="wa"
+                href="https://wa.me/?text=Tyhco%20%E2%80%94%20suite%20ofim%C3%A1tica%20libre%20y%20sin%20nube%20forzada%3A%20https%3A%2F%2Ftyhco.creativecr.es%2F"
+                rel="noopener"
+                target="_blank"
+              >WhatsApp</a>
+              <span class="sep">·</span>
+              <a
+                class="li"
+                href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftyhco.creativecr.es%2F"
+                rel="noopener"
+                target="_blank"
+              >LinkedIn</a>
+              <span class="sep">·</span>
+              <a
+                class="tg"
+                href="https://t.me/share/url?url=https%3A%2F%2Ftyhco.creativecr.es%2F&text=Tyhco%20%E2%80%94%20suite%20ofim%C3%A1tica%20libre%20de%20Costa%20Rica"
+                rel="noopener"
+                target="_blank"
+              >Telegram</a>
+              <span class="sep">·</span>
+              <a
+                class="fb"
+                href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftyhco.creativecr.es%2F"
+                rel="noopener"
+                target="_blank"
+              >Facebook</a>
+            </div>
+          </section>
+        </main>
+
+        <footer class="pr-footer">
+          <div class="pr-wrap">
+            <a href="https://creativecr.es/" rel="noopener">CreativeCR</a>
+            <a href="/sitemap.xml">Mapa del sitio</a>
+            <a href="/manifest.webmanifest">Instalar como app</a>
+            <a href="/downloads.json">Manifiesto de descargas</a>
+            <span style="margin-left:14px" class="pr-share-label">Síguenos:</span>
+            <a href="https://www.facebook.com/creativecr.es" rel="noopener" target="_blank">Facebook</a>
+            <a href="https://www.instagram.com/creativecr.es/" rel="noopener" target="_blank">Instagram</a>
+            <a href="https://www.tiktok.com/@creaticr.es" rel="noopener" target="_blank">TikTok</a>
+            <a href="https://wa.me/50660219117" rel="noopener" target="_blank">WhatsApp</a>
+            <p>Tyhco — Suite Ofimática Local-First y Online. Hecho en Costa Rica.</p>
+          </div>
+        </footer>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

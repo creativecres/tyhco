@@ -1,0 +1,73 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Tyhco",
+  "version": "0.1.0",
+  "identifier": "es.creativecr.tyhco",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "node scripts/prepare-tauri-dist.mjs",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Tyhco — Suite Ofimática CreativeCR",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 960,
+        "minHeight": 600,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' ipc: http://ipc.localhost; frame-src 'self' blob:; img-src 'self' asset: http://asset.localhost ccr: http://ccr.localhost data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' ipc: http://ipc.localhost ccr: http://ccr.localhost http://localhost:1420 ws://localhost:1420 blob: data:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "windows": {
+      "nsis": {
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "installMode": "currentUser",
+        "languages": ["Spanish", "English"]
+      }
+    },
+    "fileAssociations": [
+      {
+        "ext": ["docx", "odt", "md"],
+        "name": "Documento Yigüirro",
+        "description": "Documento de texto Tyhco · Yigüirro (CreativeCR)",
+        "role": "Editor"
+      },
+      {
+        "ext": ["xlsx", "ods", "csv"],
+        "name": "Hoja de cálculo Hormiga",
+        "description": "Hoja de cálculo Tyhco · Hormiga (CreativeCR)",
+        "role": "Editor"
+      },
+      {
+        "ext": ["pptx", "deckcraft"],
+        "name": "Presentación Tucán",
+        "description": "Presentación vectorial Tyhco · Tucán (CreativeCR)",
+        "role": "Editor"
+      },
+      {
+        "ext": ["ccrboard"],
+        "name": "Tablero de Misión Tyhco",
+        "description": "Tablero espacial Tyhco · CreativeCR",
+        "role": "Editor"
+      }
+    ]
+  }
+}

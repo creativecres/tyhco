@@ -1,0 +1,8 @@
+MIT License
+
+Dictionaries bundled in TYHCO / Yigüirro for local SymSpell proofing:
+
+- en.txt: Subset (top 25,000 terms) from Wolf Garbe's SymSpell English frequency dictionary
+  (https://github.com/wolfgarbe/SymSpell, MIT License).
+- es.txt: Subset (top 25,000 terms) from Hermit Dave's FrequencyWords Spanish corpus
+  (https://github.com/hermitdave/FrequencyWords, MIT License) plus curated CreativeCR office vocabulary.

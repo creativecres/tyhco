@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hormiga · Tyhco (CreativeCR)</title>
+  <style>
+    @font-face {
+      font-family: "Space Grotesk";
+      src: url("../../fonts/SpaceGrotesk-Variable.ttf") format("truetype");
+      font-weight: 500 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      src: url("../../fonts/PlusJakartaSans-Variable.ttf") format("truetype");
+      font-weight: 400 700;
+      font-display: swap;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #F6F4EF;
+      color: #14171F;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+    #gridcraft_canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #gridcraft_loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #F6F4EF;
+      border-top: 3px solid #00E599;
+      pointer-events: none;
+    }
+    .ccr-title {
+      font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .ccr-sub {
+      font-size: 12px;
+      color: #384152;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gridcraft_canvas"></canvas>
+  <div id="gridcraft_loading" data-ccr-loading data-ccr-app="gridcraft">
+    <strong class="ccr-title">INICIALIZANDO HORMIGA · TYHCO</strong>
+    <span class="ccr-sub">Cargando hoja de cálculo completa con más de 500 funciones, gráficos y tablas dinámicas…</span>
+  </div>
+  <script type="module" src="./boot.js?v=20261205-br1"></script>
+</body>
+</html>

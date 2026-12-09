@@ -1,0 +1,13 @@
+[package]
+name = "suite-slides"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+suite-core.workspace = true
+deckcraft-engine.workspace = true
+serde.workspace = true
+serde_json.workspace = true

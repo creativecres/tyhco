@@ -1,0 +1,111 @@
+/* CreativeCR Workspace — Retrofuturist 70s/80s Control Station Tokens */
+
+:root,
+[data-theme="ivory"] {
+  --font-brand: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+  --font-ui: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --font-doc-sans: "Source Sans 3", "Plus Jakarta Sans", sans-serif;
+  --font-doc-serif: "Source Serif 4", Georgia, serif;
+
+  /* Hardware chassis palette — Warm Studio Ivory (1px hairline studio craft) */
+  --bg-chassis: #efece6;
+  --bg-panel: #f6f4ef;
+  --bg-surface: #fdfcfa;
+  --bg-recessed: #eae6dd;
+  --bg-stage: #e5e1d8;
+  --bg-terminal: #efece5;
+
+  --text-primary: #14171f;
+  --text-secondary: #384152;
+  --text-muted: #556075;
+  --text-terminal: #1c2230;
+
+  --border-ink: rgba(20, 23, 31, 0.22);
+  --border-subtle: rgba(20, 23, 31, 0.14);
+  --border-hairline: rgba(20, 23, 31, 0.08);
+
+  /* Keycaps & recessed icon plates (keep #14171F SVG strokes sharp) */
+  --keycap-bg: #fdfcfa;
+  --keycap-hover: #ffffff;
+  --keycap-shadow: rgba(20, 23, 31, 0.08);
+  --icon-plate-bg: #f4f1ea;
+  --icon-plate-border: rgba(20, 23, 31, 0.16);
+
+  --grid-dot: rgba(20, 23, 31, 0.12);
+  --led-off: #9aa0ad;
+
+  --accent-yiguirro: #00a8ff;
+  --accent-hormiga: #00e599;
+  --accent-tucan: #ffb000;
+  --accent-board: #ff5a36;
+  --accent-colibri: #9d4edd;
+  --accent-colibri-bright: #b565f2;
+  --accent-colibri-soft: rgba(157, 78, 221, 0.14);
+  --accent-active: #00a8ff;
+
+  --radius-sharp: 7px;
+  --radius-bezel: 10px;
+  --radius-card: 12px;
+  --radius-pill: 999px;
+
+  --shadow-xs: 0 1px 2px rgba(20, 23, 31, 0.05);
+  --shadow-sm: 0 4px 12px -4px rgba(20, 23, 31, 0.1), 0 1px 3px rgba(20, 23, 31, 0.05);
+  --shadow-md: 0 14px 32px -12px rgba(20, 23, 31, 0.22);
+}
+
+[data-theme="nocturne"] {
+  --bg-chassis: #11151d;
+  --bg-panel: #161b25;
+  --bg-surface: #1c222f;
+  --bg-recessed: #0e121a;
+  --bg-stage: #121721;
+  --bg-terminal: #131822;
+
+  --text-primary: #f2f5fa;
+  --text-secondary: #c9d2e3;
+  --text-muted: #93a1ba;
+  --text-terminal: #e6ecf7;
+
+  --border-ink: rgba(255, 255, 255, 0.2);
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --border-hairline: rgba(255, 255, 255, 0.07);
+
+  /* Illuminated ivory plates ensure untouched #14171F SVG strokes stay 100% crisp */
+  --keycap-bg: #1e2534;
+  --keycap-hover: #252e40;
+  --keycap-shadow: rgba(0, 0, 0, 0.25);
+  --icon-plate-bg: #f2efe9;
+  --icon-plate-border: rgba(255, 255, 255, 0.22);
+
+  --grid-dot: rgba(239, 236, 230, 0.07);
+  --led-off: #3a4254;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 6px 16px -4px rgba(0, 0, 0, 0.42);
+  --shadow-md: 0 18px 40px -12px rgba(0, 0, 0, 0.62);
+}
+
+[data-module="workspace"] {
+  --accent-active: #00a8ff;
+}
+
+[data-module="yiguirro"] {
+  --accent-active: var(--accent-yiguirro);
+}
+
+[data-module="hormiga"] {
+  --accent-active: var(--accent-hormiga);
+}
+
+[data-module="tucan"] {
+  --accent-active: var(--accent-tucan);
+}
+
+[data-module="board"] {
+  --accent-active: var(--accent-board);
+}
+
+[data-module="colibri"] {
+  --accent-active: var(--accent-colibri);
+}
