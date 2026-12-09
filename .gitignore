@@ -1,0 +1,38 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+dist-ssr/
+
+# Rust / Tauri Build Artifacts
+target/
+src-tauri/target/
+vendor/*/target/
+*.pdb
+
+# Environment & Local State
+.env
+.env.*
+*.local
+*.log
+npm-debug.log*
+
+# Release binaries (installers are rebuilt via scripts/package-releases.ps1)
+public/releases/
+landing/releases/
+dist/releases/
+
+# Prebuilt WASM apps (generated from vendor/*/ by scripts)
+public/apps/**/*.wasm
+public/apps/**/*.gzbin
+public/apps/**/*.br
+
+# OS Files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor Directories
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
