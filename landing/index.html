@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="ivory">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tyhco — Suite Ofimática Local-First y Online de CreativeCR</title>
+  <meta name="description" content="Tyhco es la suite ofimática 100% local-first y online de CreativeCR (tyhco.creativecr.es): Yigüirro, Hormiga, Tucán, Colibrí BI y Tablero de Misión.">
+  <meta name="keywords" content="Tyhco, CreativeCR, suite ofimática local-first, Yigüirro, Hormiga, Tucán, Colibrí, Tablero de Misión, Costa Rica">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://tyhco.creativecr.es/">
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/workspace.svg">
+  <link rel="alternate icon" type="image/png" href="./assets/icons/tyhco-512.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tyhco — CreativeCR">
+  <meta property="og:locale" content="es_CR">
+  <meta property="og:url" content="https://tyhco.creativecr.es/">
+  <meta property="og:title" content="Tyhco — Suite Ofimática Local-First y Online de CreativeCR">
+  <meta property="og:description" content="Yigüirro, Hormiga, Tucán, Colibrí BI y Tablero de Misión reunidos en una sola estación de control privada, en español y 100% local-first.">
+  <meta property="og:image" content="https://tyhco.creativecr.es/og-tyhco.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tyhco — Suite Ofimática Local-First y Online de CreativeCR">
+  <meta name="twitter:description" content="Yigüirro, Hormiga, Tucán, Colibrí BI y Tablero de Misión en tyhco.creativecr.es.">
+  <meta name="twitter:image" content="https://tyhco.creativecr.es/og-tyhco.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="tyhco-header">
+    <div class="tyhco-tricolor" aria-hidden="true">
+      <div style="background:#00A8FF"></div>
+      <div style="background:#00E599"></div>
+      <div style="background:#FFB000"></div>
+      <div style="background:#9D4EDD"></div>
+      <div style="background:#FF5A36"></div>
+    </div>
+    <div class="tyhco-wrap tyhco-nav-row">
+      <a class="tyhco-brand" href="#inicio">
+        <span class="tyhco-icon-plate">
+          <img src="./assets/icons/workspace.svg" alt="Tyhco" width="26" height="26">
+        </span>
+        <div>
+          <div class="tyhco-brand-name">Tyhco</div>
+          <div class="tyhco-brand-sub">SUITE OFIMÁTICA · CREATIVECR.ES</div>
+        </div>
+      </a>
+
+      <nav class="tyhco-nav" aria-label="Navegación principal">
+        <a href="#identidad">Por qué Tyhco y los colores</a>
+        <a href="#descargas">Descargas modulares</a>
+        <a href="#arquitectura">Local-First y MCP</a>
+        <a href="#licencias">Licencias y Créditos</a>
+      </nav>
+
+      <div class="tyhco-actions">
+        <button type="button" id="themeToggleBtn" class="tyhco-keycap" aria-label="Cambiar tema visual">
+          Tema: Marfil
+        </button>
+        <a href="#descargas" class="tyhco-keycap tyhco-keycap--accent" style="--btn-accent:#00A8FF">
+          Descargar Tyhco
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="tyhco-hero">
+      <div class="tyhco-wrap tyhco-hero-grid">
+        <div class="tyhco-hero-panel">
+          <div>
+            <span class="tyhco-badge">
+              <span class="tyhco-led" style="--led-color:#00E599"></span>
+              LOCAL-FIRST · ESPAÑOL NATIVO · MIT OR APACHE-2.0
+            </span>
+            <h1 class="tyhco-hero-title">La oficina libre de Costa Rica: escribe, calcula y presenta sin depender de la nube.</h1>
+            <p class="tyhco-hero-lead">
+              <strong>Tyhco</strong> reúne documentos, hojas de cálculo, presentaciones, inteligencia de negocios y pensamiento espacial en una estación rápida, privada y sin nube, inspirada en la fauna y el ingenio de Costa Rica. Instala la suite completa o descarga cada programa por separado.
+            </p>
+          </div>
+
+          <div class="tyhco-hero-specs">
+            <div class="tyhco-spec-box">
+              <strong>0 NUBE · 100 % LOCAL</strong>
+              <span>Tus archivos nunca salen de tu equipo.</span>
+            </div>
+            <div class="tyhco-spec-box">
+              <strong>SUITE O MÓDULO</strong>
+              <span>Descarga Tyhco completo o solo la app que necesites.</span>
+            </div>
+            <div class="tyhco-spec-box">
+              <strong>BUS MCP INTEGRADO</strong>
+              <span>Automatiza documentos desde IA vía <code>--mcp</code>.</span>
+            </div>
+          </div>
+
+          <div class="tyhco-actions">
+            <a href="#descargas" class="tyhco-keycap tyhco-keycap--accent" style="--btn-accent:#00E599">
+              Descargar Suite Completa
+            </a>
+            <a href="#descargas" data-filter-jump="module" class="tyhco-keycap">
+              Elegir Módulo Individual
+            </a>
+            <a href="#identidad" class="tyhco-keycap">
+              Conocer nombres y colores
+            </a>
+          </div>
+        </div>
+
+        <div class="tyhco-console" aria-label="Consola interactiva de módulos Tyhco">
+          <div class="tyhco-console-bar">
+            <div class="tyhco-console-tabs" role="tablist" aria-label="Canales de demostración">
+              <button type="button" class="tyhco-ch-tab" role="tab" aria-selected="true" data-preview="yiguirro" style="--tab-accent:#00A8FF">
+                CH-01 Yigüirro
+              </button>
+              <button type="button" class="tyhco-ch-tab" role="tab" aria-selected="false" data-preview="hormiga" style="--tab-accent:#00E599">
+                CH-02 Hormiga
+              </button>
+              <button type="button" class="tyhco-ch-tab" role="tab" aria-selected="false" data-preview="tucan" style="--tab-accent:#FFB000">
+                CH-03 Tucán
+              </button>
+              <button type="button" class="tyhco-ch-tab" role="tab" aria-selected="false" data-preview="colibri" style="--tab-accent:#9D4EDD">
+                CH-04 Colibrí
+              </button>
+              <button type="button" class="tyhco-ch-tab" role="tab" aria-selected="false" data-preview="board" style="--tab-accent:#FF5A36">
+                CH-05 Tablero
+              </button>
+            </div>
+            <span class="tyhco-badge">VISTA PREVIA</span>
+          </div>
+
+          <div class="tyhco-console-body">
+            <div id="consolePreviewCard" class="tyhco-preview-card" style="--preview-accent:#00A8FF">
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+                <span class="tyhco-icon-plate">
+                  <img id="previewIcon" src="./assets/icons/yiguirro.svg" alt="Yigüirro" width="26" height="26">
+                </span>
+                <div>
+                  <strong id="previewTitle" style="font-size:16px">Yigüirro · Procesador de Texto</strong>
+                  <div id="previewMeta" class="tyhco-meta-line">Azul Eléctrico #00A8FF · .docx · .odt · .md · .pdf</div>
+                </div>
+              </div>
+              <p id="previewDesc" style="margin:0;font-size:13px;line-height:1.55;color:var(--text-secondary)">
+                Cinta editorial completa en español, paginación fiel en página, notas al pie, ecuaciones, control de cambios y exportación PDF sin dependencias externas.
+              </p>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+              <span id="previewTag" class="tyhco-badge">ESPECIE: AVE NACIONAL DE COSTA RICA</span>
+              <div class="tyhco-actions">
+                <button type="button" id="previewDownloadBtn" class="tyhco-keycap tyhco-keycap--accent" style="--btn-accent:#00A8FF">
+                  Descargar este módulo
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tyhco-console-foot">
+            <span>ESTACIÓN TYHCO · CONMUTACIÓN INSTANTÁNEA EN 0 MS</span>
+            <span>CREATIVECR.ES</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="identidad" class="tyhco-section">
+      <div class="tyhco-wrap">
+        <div class="tyhco-section-head">
+          <div>
+            <span class="tyhco-badge">IDENTIDAD COSTARRICENSE Y SISTEMA CROMÁTICO</span>
+            <h2>Por qué llamamos a la suite Tyhco y a cada programa por su nombre y color</h2>
+          </div>
+          <p class="tyhco-section-sub">
+            Cada nombre y cada color cumplen una función clara: asociar herramientas de trabajo cotidiano con símbolos vivos de Costa Rica y guiar la vista al instante entre documentos, datos y presentaciones.
+          </p>
+        </div>
+
+        <article class="tyhco-story-banner">
+          <span class="tyhco-icon-plate tyhco-icon-plate--lg">
+            <img src="./assets/icons/workspace.svg" alt="Tyhco" width="42" height="42">
+          </span>
+          <div style="flex:1;min-width:240px">
+            <h3 style="margin:0 0 6px;font-size:18px">Tyhco — El hogar común de toda la fauna creativa</h3>
+            <p style="margin:0;font-size:13.5px;line-height:1.55;color:var(--text-secondary)">
+              <strong>Por qué Tyhco:</strong> Así como el tyhco resguarda y conecta la vida del bosque, <strong>Tyhco</strong> es la estación central donde conviven el <strong>Yigüirro</strong>, la <strong>Hormiga</strong>, el <strong>Tucán</strong>, el <strong>Colibrí</strong> y el <strong>Tablero de Misión</strong>. Representa refugio local, orden y privacidad: tus archivos habitan bajo un mismo techo en tu computadora, listos para abrirse sin cuentas ni suscripciones.
+            </p>
+          </div>
+        </article>
+
+        <div class="tyhco-story-grid">
+          <article class="tyhco-story-card" style="--card-accent:#00A8FF">
+            <div class="tyhco-story-top">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span class="tyhco-icon-plate">
+                  <img src="./assets/icons/yiguirro.svg" alt="Yigüirro" width="26" height="26">
+                </span>
+                <div>
+                  <h3 style="margin:0;font-size:18px">Yigüirro</h3>
+                  <div class="tyhco-meta-line">Procesador de texto · .docx · .odt · .md · .pdf</div>
+                </div>
+              </div>
+              <span class="tyhco-color-chip">
+                <span class="tyhco-swatch"></span>
+                Azul Eléctrico #00A8FF
+              </span>
+            </div>
+
+            <div class="tyhco-story-block">
+              <h4>Por qué el Yigüirro</h4>
+              <p>
+                Es el ave nacional de Costa Rica, reconocida por su canto melodioso y narrativo que anuncia las lluvias. En la suite simboliza la voz, la palabra escrita, la redacción clara y la comunicación de ideas.
+              </p>
+            </div>
+
+            <div class="tyhco-story-block">
+              <h4>El color</h4>
+              <p>
+                El azul eléctrico transmite claridad, precisión editorial y lectura descansada sobre la página.
+              </p>
+            </div>
+          </article>
+
+          <article class="tyhco-story-card" style="--card-accent:#00E599">
+            <div class="tyhco-story-top">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span class="tyhco-icon-plate">
+                  <img src="./assets/icons/hormiga.svg" alt="Hormiga" width="26" height="26">
+                </span>
+                <div>
+                  <h3 style="margin:0;font-size:18px">Hormiga</h3>
+                  <div class="tyhco-meta-line">Hojas de cálculo · .xlsx · .ods · .csv · .pdf</div>
+                </div>
+              </div>
+              <span class="tyhco-color-chip">
+                <span class="tyhco-swatch"></span>
+                Verde Menta #00E599
+              </span>
+            </div>
+
+            <div class="tyhco-story-block">
+              <h4>Por qué la Hormiga</h4>
+              <p>
+                Las hormigas (como las zompopas de nuestros bosques) son el ejemplo perfecto de organización, trabajo en equipo, estructura sistemática y manejo incansable de datos y recursos. Es la metáfora exacta para celdas, fórmulas, contabilidad, inventarios y cálculo en paralelo.
+              </p>
+            </div>
+
+            <div class="tyhco-story-block">
+              <h4>El color</h4>
+              <p>
+                El verde menta evoca actividad viva, orden numérico, crecimiento y visualización de métricas en tiempo real.
+              </p>
+            </div>
+          </article>
+
+          <article class="tyhco-story-card" style="--card-accent:#FFB000">
+            <div class="tyhco-story-top">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span class="tyhco-icon-plate">
+                  <img src="./assets/icons/tucan.svg" alt="Tucán" width="26" height="26">
+                </span>
+                <div>
+                  <h3 style="margin:0;font-size:18px">Tucán</h3>
+                  <div class="tyhco-meta-line">Presentaciones · .pptx · .deckcraft · .pdf</div>
+                </div>
+              </div>
+              <span class="tyhco-color-chip">
+                <span class="tyhco-swatch"></span>
+                Ámbar Cálido #FFB000
+              </span>
+            </div>
+
+            <div class="tyhco-story-block">
+              <h4>Por qué el Tucán</h4>
+              <p>
+                Es una de las aves más icónicas y visualmente impactantes de Costa Rica por su pico vibrante y su presencia escénica. Representa impacto visual, proyección, storytelling y exposición de ideas ante una audiencia.
+              </p>
+            </div>
+
+            <div class="tyhco-story-block">
+              <h4>El color</h4>
+              <p>
+                El ámbar cálido remite a luz de proyección, escenarios y estética retrofuturista de consola clásica.
+              </p>
+            </div>
+          </article>
+
+          <article class="tyhco-story-card" style="--card-accent:#9D4EDD">
+            <div class="tyhco-story-top">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span class="tyhco-icon-plate">
+                  <img src="./assets/icons/colibri.svg" alt="Colibrí BI" width="26" height="26">
+                </span>
+                <div>
+                  <h3 style="margin:0;font-size:18px">Colibrí</h3>
+                  <div class="tyhco-meta-line">Inteligencia de Negocios · .ccrbi.json · .xlsx · .csv · .docx · .pptx · .pdf</div>
+                </div>
+              </div>
+              <span class="tyhco-color-chip">
+                <span class="tyhco-swatch"></span>
+                Violeta Iridiscente #9D4EDD
+              </span>
+            </div>
+
+            <div class="tyhco-story-block">
+              <h4>Por qué el Colibrí</h4>
+              <p>
+                El colibrí extrae néctar con precisión milimétrica y energía instantánea: Colibrí destila tablas CSV, JSON y hojas de Hormiga en modelos relacionales, medidas, consultas y tableros vivos con filtrado cruzado.
+              </p>
+            </div>
+
+            <div class="tyhco-story-block">
+              <h4>El color</h4>
+              <p>
+                El violeta iridiscente evoca analítica rápida, síntesis visual y contraste nítido para leer métricas, segmentadores y series sin fatiga.
+              </p>
+            </div>
+          </article>
+
+          <article class="tyhco-story-card" style="--card-accent:#FF5A36">
+            <div class="tyhco-story-top">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span class="tyhco-icon-plate">
+                  <img src="./assets/icons/tablero.svg" alt="Tablero de Misión" width="26" height="26">
+                </span>
+                <div>
+                  <h3 style="margin:0;font-size:18px">Tablero de Misión</h3>
+                  <div class="tyhco-meta-line">Pizarra espacial · .ccrboard.json · .xlsx · .docx · .pptx · .pdf · .svg · .png</div>
+                </div>
+              </div>
+              <span class="tyhco-color-chip">
+                <span class="tyhco-swatch"></span>
+                Coral Energético #FF5A36
+              </span>
+            </div>
+
+            <div class="tyhco-story-block">
+              <h4>Por qué el Tablero de Misión</h4>
+              <p>
+                Es la mesa de vuelo donde se planifica antes de escribir, calcular o exponer: conecta notas, checklists, marcos agrupables, trazos libres y portales vivos directo hacia Yigüirro, Hormiga y Tucán.
+              </p>
+            </div>
+
+            <div class="tyhco-story-block">
+              <h4>El color</h4>
+              <p>
+                El naranja señal destaca prioridades, enlaces críticos y rutas de decisión en tableros complejos sin fatiga visual.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="descargas" class="tyhco-section">
+      <div class="tyhco-wrap">
+        <div class="tyhco-section-head">
+          <div>
+            <span class="tyhco-badge">DESCARGA FLEXIBLE · WINDOWS x64 & WEB</span>
+            <h2>Descarga Tyhco completo o cada programa por separado</h2>
+          </div>
+          <p class="tyhco-section-sub">
+            Puedes instalar toda la estación integrada con asociaciones de archivos en Windows, o elegir únicamente el módulo individual que necesites en tu equipo.
+          </p>
+        </div>
+
+        <div class="tyhco-dl-toolbar" role="group" aria-label="Filtrar paquetes de descarga">
+          <button type="button" class="tyhco-filter-btn" data-filter="all" aria-pressed="true">
+            Todos los paquetes (7)
+          </button>
+          <button type="button" class="tyhco-filter-btn" data-filter="suite" aria-pressed="false">
+            Suite Tyhco Completa (2)
+          </button>
+          <button type="button" class="tyhco-filter-btn" data-filter="module" aria-pressed="false">
+            Módulos por Separado (5)
+          </button>
+        </div>
+
+        <div id="downloadsGrid" class="tyhco-dl-grid"></div>
+      </div>
+    </section>
+
+    <section id="arquitectura" class="tyhco-section">
+      <div class="tyhco-wrap">
+        <div class="tyhco-section-head">
+          <div>
+            <span class="tyhco-badge">INGENIERÍA LOCAL-FIRST + MCP</span>
+            <h2>Velocidad nativa y automatización real desde consola</h2>
+          </div>
+          <p class="tyhco-section-sub">
+            Tyhco expone cinco dominios auditados por protocolo estándar Model Context Protocol (<code>--mcp</code> JSON-RPC 2.0) y convive en la misma estación con Colibrí BI, el canal local-first de analítica de la suite.
+          </p>
+        </div>
+
+        <div class="tyhco-terminal-panel">
+          <div class="tyhco-terminal-head">
+            <span>TYHCO --MCP · SERVIDOR JSON-RPC 2.0 LOCAL (STDIO)</span>
+            <span>20 HERRAMIENTAS ACTIVAS</span>
+          </div>
+          <div class="tyhco-terminal-body">
+            <pre class="tyhco-pre">{
+  "mcpServers": {
+    "tyhco": {
+      "command": "Tyhco.exe",
+      "args": ["--mcp"]
+    }
+  }
+}</pre>
+            <pre class="tyhco-pre">DOMINIOS INTEGRADOS EN TYHCO:
+  • workspace  -> sesiones multi-canal y estado global
+  • yiguirro   -> edición, paginación y exportación .docx/.pdf
+  • hormiga    -> celdas, fórmulas y gráficos en tiempo real
+  • tucan      -> diapositivas vectoriales, temas y PDF
+  • board      -> tarjetas, conectores, trazos e informes Markdown
+  • colibri    -> canal BI local-first integrado en la estación visual</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="licencias" class="tyhco-section">
+      <div class="tyhco-wrap">
+        <div class="tyhco-section-head">
+          <div>
+            <span class="tyhco-badge">TRANSPARENCIA · MIT OR APACHE-2.0</span>
+            <h2>Licencias, Créditos y Agradecimientos</h2>
+          </div>
+          <p class="tyhco-section-sub">
+            Creemos en el software abierto verificable: aquí detallamos tanto nuestro desarrollo propio en CreativeCR como las tecnologías abiertas que hacen posible a Tyhco.
+          </p>
+        </div>
+
+        <div class="tyhco-credits-grid">
+          <article class="tyhco-credit-card" style="--card-accent:#00A8FF">
+            <strong style="display:block;margin-bottom:6px">Nuestro Aporte — CreativeCR (creativecr.es)</strong>
+            <p style="margin:0;font-size:12.5px;line-height:1.5;color:var(--text-secondary)">
+              Diseño de estación unificada <strong>Tyhco</strong> (Hardware Marfil y Consola Nocturna) para cinco módulos, iconografía propia, alojamiento multi-pestaña en Tauri v2, <strong>Colibrí BI</strong> local-first, <strong>Tablero de Misión</strong> con informes directos, servidor <code>--mcp</code> de 5 dominios y localización integral al español.
+            </p>
+          </article>
+
+          <article class="tyhco-credit-card" style="--card-accent:#00E599">
+            <strong style="display:block;margin-bottom:6px">WordCraft, GridCraft, DeckCraft y craft-libs</strong>
+            <p style="margin:0;font-size:12.5px;line-height:1.5;color:var(--text-secondary)">
+              Agradecimiento a Storytold y colaboradores por los motores Rust base (<code>MIT OR Apache-2.0</code>), bibliotecas OOXML/ODF y el catálogo comunitario <code>craft-i18n</code> en español.
+            </p>
+          </article>
+
+          <article class="tyhco-credit-card" style="--card-accent:#FFB000">
+            <strong style="display:block;margin-bottom:6px">Rust, Tauri v2, egui, wgpu, vello_cpu y React</strong>
+            <p style="margin:0;font-size:12.5px;line-height:1.5;color:var(--text-secondary)">
+              Infraestructura nativa, renderizado determinista, aceleración WebAssembly/WebGPU, React 19, TypeScript, Vite, Zustand y <code>cmdk</code> (<code>MIT / Apache-2.0</code>).
+            </p>
+          </article>
+
+          <article class="tyhco-credit-card" style="--card-accent:#9D4EDD">
+            <strong style="display:block;margin-bottom:6px">Apache ECharts</strong>
+            <p style="margin:0;font-size:12.5px;line-height:1.5;color:var(--text-secondary)">
+              Agradecimiento a Apache Software Foundation y colaboradores por el motor analítico <code>Apache-2.0</code> que impulsa gráficos reactivos locales en Hormiga y <strong>Colibrí BI</strong> sin enviar datos a servidores externos.
+            </p>
+          </article>
+
+          <article class="tyhco-credit-card" style="--card-accent:#FF5A36">
+            <strong style="display:block;margin-bottom:6px">Tipografías SIL OFL 1.1 y Symphonia</strong>
+            <p style="margin:0;font-size:12.5px;line-height:1.5;color:var(--text-secondary)">
+              Fuentes Inter, JetBrains Mono, Source Sans 3 y Source Serif 4 empaquetadas localmente sin telemetría (<code>SIL OFL 1.1</code>), más decodificación <code>Symphonia</code> (<code>MPL-2.0</code> sin modificar).
+            </p>
+          </article>
+        </div>
+
+        <div style="margin-top:14px">
+          <button type="button" id="openCreditsModalBtn" class="tyhco-keycap">
+            Ver ficha completa de Licencias y Agradecimientos
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="tyhco-footer">
+    <div class="tyhco-wrap tyhco-footer-row">
+      <span>TYHCO · SUITE OFIMÁTICA LOCAL-FIRST DE CREATIVECR · LICENCIA MIT OR APACHE-2.0</span>
+      <div class="tyhco-actions">
+        <a href="https://creativecr.es">creativecr.es</a>
+        <span>·</span>
+        <a href="https://creativecr.es/ecosistema.html">Ecosistema CreativeCR</a>
+        <span>·</span>
+        <a href="mailto:info@creativecr.es">info@creativecr.es</a>
+      </div>
+      <div class="tyhco-actions tyhco-share">
+        <span>SÍGUENOS:</span>
+        <a href="https://www.facebook.com/creativecr.es" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <span>·</span>
+        <a href="https://www.instagram.com/creativecr.es/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <span>·</span>
+        <a href="https://www.tiktok.com/@creaticr.es" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <span>·</span>
+        <a href="https://wa.me/50660219117" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="downloadModal" class="tyhco-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="dlModalTitle" hidden>
+    <div class="tyhco-modal">
+      <div class="tyhco-modal-head">
+        <div>
+          <strong id="dlModalTitle" style="font-size:15px">Descarga</strong>
+          <div id="dlModalSub" class="tyhco-meta-line"></div>
+        </div>
+        <button type="button" class="tyhco-keycap" data-close-modal="downloadModal">Cerrar (Esc)</button>
+      </div>
+      <div class="tyhco-modal-body">
+        <p id="dlModalSummary" style="margin:0;font-size:13px;line-height:1.55;color:var(--text-secondary)"></p>
+        <div class="tyhco-story-block">
+          <h4>Archivo y Verificación</h4>
+          <p id="dlModalMeta"></p>
+        </div>
+        <div class="tyhco-actions">
+          <a id="dlModalDownloadLink" class="tyhco-keycap tyhco-keycap--accent" href="#" download>
+            Descargar paquete
+          </a>
+          <a id="dlModalWebLink" class="tyhco-keycap" href="http://localhost:1420/" target="_blank" rel="noreferrer">
+            Abrir módulo directo en estación web
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="creditsModal" class="tyhco-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="creditsModalTitle" hidden>
+    <div class="tyhco-modal">
+      <div class="tyhco-modal-head">
+        <div>
+          <strong id="creditsModalTitle" style="font-size:15px">Licencias, Créditos y Agradecimientos — Tyhco</strong>
+          <div class="tyhco-meta-line">CREATIVECR.ES · LOCAL-FIRST · MIT OR APACHE-2.0</div>
+        </div>
+        <button type="button" class="tyhco-keycap" data-close-modal="creditsModal">Cerrar (Esc)</button>
+      </div>
+      <div class="tyhco-modal-body">
+        <div class="tyhco-story-block">
+          <h4>1. Trabajo Propio de CreativeCR</h4>
+          <p>
+            Tyhco unifica en Costa Rica la experiencia completa de estación de control (Hardware Marfil y Consola Nocturna) para cinco módulos, iconografía oficial, alojamiento Tauri v2, Colibrí BI local-first, Tablero de Misión espacial con exportación a Yigüirro, puente MCP de 20 herramientas y localización al español.
+          </p>
+        </div>
+        <div class="tyhco-story-block">
+          <h4>2. Agradecimiento a Proyectos Open Source</h4>
+          <p>
+            Agradecemos profundamente a Storytold y colaboradores por WordCraft, GridCraft, DeckCraft, craft-libs y craft-i18n (MIT OR Apache-2.0); así como a las comunidades de Rust, Tauri, WebAssembly, egui, wgpu, vello_cpu, React, Vite, Zustand, cmdk, Apache ECharts, SIL OFL 1.1 y Symphonia (MPL-2.0 sin modificar).
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

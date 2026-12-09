@@ -1,0 +1,113 @@
+[workspace]
+resolver = "3"
+members = [
+    ".",
+    "crates/suite-core",
+    "crates/suite-docs",
+    "crates/suite-sheets",
+    "crates/suite-slides",
+    "crates/suite-board",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT OR Apache-2.0"
+authors = ["CreativeCR <creativecr.es>"]
+
+[workspace.dependencies]
+# Internal suite crates
+suite-core = { path = "crates/suite-core" }
+suite-docs = { path = "crates/suite-docs" }
+suite-sheets = { path = "crates/suite-sheets" }
+suite-slides = { path = "crates/suite-slides" }
+suite-board = { path = "crates/suite-board" }
+
+# Vendored headless engines (kept as independent Cargo workspaces)
+wordcraft-engine = { path = "../vendor/wordcraft/crates/engine" }
+gridcraft-engine = { path = "../vendor/gridcraft/crates/engine" }
+gridcraft-chart = { path = "../vendor/gridcraft/crates/chart" }
+deckcraft-engine = { path = "../vendor/deckcraft/crates/engine" }
+
+# Shared foundation dependencies
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+directories = "6"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+base64 = "0.22"
+
+[package]
+name = "creativecr-workspace"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "CreativeCR Workspace — Suite ofimática retrofuturista local-first en Rust + Tauri v2"
+
+[lib]
+name = "creativecr_workspace_lib"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "creativecr-workspace"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[features]
+default = []
+native-whisper = ["dep:whisper-rs"]
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+suite-core.workspace = true
+suite-docs.workspace = true
+suite-sheets.workspace = true
+suite-slides.workspace = true
+suite-board.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+directories.workspace = true
+base64.workspace = true
+ureq = "3"
+fontdb = "0.23"
+cpal = "0.15"
+hound = "3.5"
+whisper-rs = { version = "0.14", optional = true }
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.release]
+opt-level = 3
+lto = false
+codegen-units = 16
+debug = 0
+
+[patch.crates-io]
+krilla = { git = "https://github.com/storytold/craft-libs", rev = "7097741460d683b4ddf1ba78026e7759f2d5ee21" }
+hayro = { git = "https://github.com/storytold/craft-libs", rev = "7097741460d683b4ddf1ba78026e7759f2d5ee21" }
+hayro-interpret = { git = "https://github.com/storytold/craft-libs", rev = "7097741460d683b4ddf1ba78026e7759f2d5ee21" }
+hayro-syntax = { git = "https://github.com/storytold/craft-libs", rev = "7097741460d683b4ddf1ba78026e7759f2d5ee21" }
+hayro-jbig2 = { git = "https://github.com/storytold/craft-libs", rev = "7097741460d683b4ddf1ba78026e7759f2d5ee21" }
+hayro-cmap = { git = "https://github.com/storytold/craft-libs", rev = "7097741460d683b4ddf1ba78026e7759f2d5ee21" }
+hayro-postscript = { git = "https://github.com/storytold/craft-libs", rev = "7097741460d683b4ddf1ba78026e7759f2d5ee21" }
+linesweeper = { git = "https://github.com/storytold/craft-libs", rev = "7097741460d683b4ddf1ba78026e7759f2d5ee21" }
