@@ -175,6 +175,13 @@ impl SlideApp {
                         continue;
                     }
                     let mods = Mods { shift: modifiers.shift, alt: modifiers.alt, cmd: modifiers.command || modifiers.ctrl };
+                    // On web (eframe), plain Ctrl/Cmd+C/X/V emit both this Key event and a browser
+                    // Event::Copy / Event::Cut / Event::Paste (sometimes in adjacent frames). Let the
+                    // clipboard events above handle them once so pasting never duplicates text.
+                    #[cfg(target_arch = "wasm32")]
+                    if mods.cmd && !mods.shift && !mods.alt && matches!(key, egui::Key::C | egui::Key::X | egui::Key::V) {
+                        continue;
+                    }
                     if !self.session.tool.drawing_freeform() && menus::ui_shortcut(self, key, mods) {
                         continue;
                     }

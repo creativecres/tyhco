@@ -739,12 +739,14 @@
   min-height: 0;
   overflow: hidden;
   visibility: hidden;
+  content-visibility: hidden;
   pointer-events: none;
   z-index: 0;
 }
 
 .ccr-stage-pane[data-active="true"] {
   visibility: visible;
+  content-visibility: visible;
   pointer-events: auto;
   z-index: 2;
 }
@@ -2733,8 +2735,26 @@
   gap: 8px;
 }
 
-/* --- Puntero táctil: pestañas y acciones >= 40px --- */
-@media (pointer: coarse) {
+/* --- Lienzos táctiles e interacción sin delay en editores --- */
+.ccr-spatial-canvas,
+.ccr-colibri-model-canvas,
+.ccr-board-viewport {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.ccr-rack-tabs button,
+.ccr-sheet-tabs button,
+.ccr-docs-blocks-bar button,
+.ccr-hor-action-row button,
+.ccr-board-toolbar button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* --- Puntero táctil (incluye dispositivos híbridos con pantalla táctil + touchpad) --- */
+@media (pointer: coarse), (any-pointer: coarse) {
   .ccr-rack-tabs button,
   .ccr-sheet-tabs button {
     min-height: 40px;
@@ -2743,7 +2763,8 @@
   }
 
   .ccr-docs-blocks-bar button,
-  .ccr-hor-action-row button {
+  .ccr-hor-action-row button,
+  .ccr-board-toolbar button {
     min-height: 40px;
   }
 }

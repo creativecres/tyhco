@@ -10,7 +10,6 @@ import {
   type AutosaveDraft,
 } from "../../lib/autosave";
 import { getEmbeddedBridge } from "../../lib/embeddedRegistry";
-import { preloadAdditionalOflFonts } from "../../lib/fontsCatalog";
 import { SuiteIcon } from "../../lib/icons";
 import type { VoiceStatusDto } from "../../lib/ipc";
 import type { SpellIssue } from "../../lib/spellcheck/symspell";
@@ -134,8 +133,8 @@ export function YiguirroEditor({ session }: YiguirroEditorProps) {
 
       const bridge = getEmbeddedBridge(session.id);
       if (bridge) {
-        void preloadAdditionalOflFonts(bridge);
-        void bridge.runPageCommand("view.zoom", { value: "pageWidth" }).catch(() => {});
+        // Keep native 100% zoom (instead of giant pageWidth) so single-threaded WASM vello_cpu
+        // rasterizes ~4x fewer pixels per keystroke and typing stays responsive.
         if (paperConfigRef.current.presetId !== "editorial-white") {
           void applyPaperConfigToWordcraft(bridge, paperConfigRef.current, { syncInk: false }).catch(
             () => {},
@@ -171,13 +170,20 @@ export function YiguirroEditor({ session }: YiguirroEditorProps) {
       }
       debounceTimerRef.current = window.setTimeout(() => {
         debounceTimerRef.current = null;
-        void runSilentAutosave(false);
-      }, 2500);
+        const scheduleIdle = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
+        if (typeof scheduleIdle === "function") {
+          scheduleIdle(() => {
+            void runSilentAutosave(false);
+          }, { timeout: 2500 });
+        } else {
+          void runSilentAutosave(false);
+        }
+      }, 10000);
     },
     [autosaveEnabled, runSilentAutosave, session.id],
   );
 
-  // Periodic background safety autosave (15s) + tab visibility change
+  // Periodic background safety autosave (45s) + tab visibility change
   useEffect(() => {
     if (!engineReady || !autosaveEnabled) return;
 
@@ -188,7 +194,7 @@ export function YiguirroEditor({ session }: YiguirroEditorProps) {
       if (current?.dirty) {
         void runSilentAutosave(false);
       }
-    }, 15000);
+    }, 45000);
 
     const onVisibility = () => {
       if (document.visibilityState === "hidden") {

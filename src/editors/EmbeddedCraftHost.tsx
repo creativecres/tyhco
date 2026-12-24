@@ -112,7 +112,9 @@ export function EmbeddedCraftHost({
 
   const [ready, setReady] = useState(false);
   const [failedError, setFailedError] = useState<string | null>(null);
-  const [forceWebgl, setForceWebgl] = useState(false);
+  const [forceWebgl, setForceWebgl] = useState(
+    () => typeof navigator === "undefined" || !("gpu" in navigator),
+  );
   const [reloadNonce, setReloadNonce] = useState(0);
   const [recoverableDraft, setRecoverableDraft] = useState<AutosaveDraft | null>(null);
 
@@ -161,7 +163,7 @@ export function EmbeddedCraftHost({
 
   const meta = MODULES_META[session.module];
   const initialThemeParam = initialThemeRef.current === "nocturne" ? "dark" : "light";
-  const iframeSrc = `${mountPath}?host=parent&author=CreativeCR${extraQuery}${forceWebgl ? "&webgl" : ""}&theme=${initialThemeParam}&v=20261205-br1&r=${reloadNonce}`;
+  const iframeSrc = `${mountPath}?host=parent&author=CreativeCR${extraQuery}${forceWebgl ? "&webgl" : ""}&theme=${initialThemeParam}&v=20261224-perf6&r=${reloadNonce}`;
 
   useEffect(() => {
     openedInitialRef.current = false;
@@ -327,8 +329,15 @@ export function EmbeddedCraftHost({
           }
           autosaveDebounceRef.current = window.setTimeout(() => {
             autosaveDebounceRef.current = null;
-            void triggerSilentSaveRef.current();
-          }, 3000);
+            const scheduleIdle = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
+            if (typeof scheduleIdle === "function") {
+              scheduleIdle(() => {
+                void triggerSilentSaveRef.current();
+              }, { timeout: 2500 });
+            } else {
+              void triggerSilentSaveRef.current();
+            }
+          }, 10000);
         }
         return;
       }
@@ -478,7 +487,7 @@ export function EmbeddedCraftHost({
       if (current?.dirty) {
         void triggerSilentSaveRef.current();
       }
-    }, 15000);
+    }, 45000);
 
     const onVisibility = () => {
       if (document.visibilityState === "hidden") {

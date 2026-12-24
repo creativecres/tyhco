@@ -1529,8 +1529,27 @@ a {
   }
 }
 
-/* --- Puntero táctil: objetivos >= 40-44px, inputs sin auto-zoom iOS --- */
-@media (pointer: coarse) {
+/* --- Interacción táctil global (web, tablets y laptops 2-en-1 Windows) --- */
+button,
+[role="button"],
+[role="tab"],
+a,
+.ccr-rail-btn,
+.ccr-rail-utility,
+.ccr-keycap,
+.ccr-ch-tab,
+.ccr-recent-row {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ccr-embed-frame,
+iframe.ccr-embedded-iframe {
+  touch-action: none;
+}
+
+/* --- Puntero táctil (incluye dispositivos híbridos con pantalla táctil + touchpad) --- */
+@media (pointer: coarse), (any-pointer: coarse) {
   .ccr-rail-btn {
     min-width: 44px;
     min-height: 44px;

@@ -59,7 +59,16 @@ pub(crate) fn fill(app: &mut WordApp, id: &str, params: &mut Value) -> Option<Re
     let o = params.as_object_mut()?;
     // A caller that captured ownership already (Paste Special's dialog) keeps that value.
     if !o.contains_key("privateClipboard") {
-        let own = app.clipboard_published && clip.holds_ours();
+        let mut own = app.clipboard_published && clip.holds_ours();
+        // On web, EventClipboard cannot observe copies made in other tabs/apps: if the
+        // browser's paste event delivered different text than our last copy, treat it as external.
+        if own
+            && let Some(pasted_text) = o.get("text").and_then(Value::as_str)
+            && !app.session.clipboard_text.is_empty()
+            && pasted_text.replace("\r\n", "\n") != app.session.clipboard_text.replace("\r\n", "\n")
+        {
+            own = false;
+        }
         o.insert("privateClipboard".into(), Value::Bool(own));
     }
     if !o.contains_key("text")

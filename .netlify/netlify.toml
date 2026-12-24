@@ -143,6 +143,18 @@ force = false
 [redirects.headers]
 
 [[redirects]]
+from = "/apps/*"
+to = "/404.html"
+status = 404.0
+force = false
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
 from = "/*"
 to = "/index.html"
 status = 200.0

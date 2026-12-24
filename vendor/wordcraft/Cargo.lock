@@ -9276,7 +9276,6 @@ dependencies = [
  "craft-xlsx",
  "craft-zip",
  "encoding_rs",
- "hayro-cmap",
  "kurbo",
  "log",
  "proptest",

@@ -1,9 +1,10 @@
-export const WASM_BUILD_VER = "20261205-br1";
-export const WASM_CACHE_NAME = "tyhco-wasm-v1";
+import { isTauriRuntime } from "./ipc";
+
+export const WASM_BUILD_VER = "20261224-perf6";
+export const WASM_CACHE_NAME = "tyhco-wasm-v2";
 
 export type WasmModuleId = "yiguirro" | "hormiga" | "tucan";
 
-const ALL_MODULES: WasmModuleId[] = ["yiguirro", "hormiga", "tucan"];
 const inFlight = new Set<WasmModuleId>();
 const warmed = new Set<WasmModuleId>();
 
@@ -19,6 +20,9 @@ function getConnection(): NetworkInformationLike | undefined {
 function shouldSkipPrefetch(): boolean {
   if (typeof window === "undefined") return true;
   if (!("caches" in window)) return true;
+  // On Tauri desktop, WASM assets are bundled locally on disk; background prefetching
+  // wastes CPU/RAM while the user is launching or typing.
+  if (isTauriRuntime()) return true;
   if (getConnection()?.saveData) return true;
   return false;
 }
@@ -37,6 +41,7 @@ export function prefetchModuleWasm(mod: string): void {
   if (warmed.has(mod) || inFlight.has(mod) || shouldSkipPrefetch()) return;
 
   inFlight.add(mod);
+  const decodedKey = new URL(`/apps/${mod}/app_bg.wasm?v=${WASM_BUILD_VER}`, window.location.origin).href;
   const brUrl = new URL(`/apps/${mod}/app_bg.wasm.br?v=${WASM_BUILD_VER}`, window.location.origin).href;
   const gzUrl = new URL(`/apps/${mod}/app_bg.wasm.gzbin?v=${WASM_BUILD_VER}`, window.location.origin).href;
   const jsUrl = new URL(`/apps/${mod}/app.js?v=${WASM_BUILD_VER}`, window.location.origin).href;
@@ -44,43 +49,63 @@ export function prefetchModuleWasm(mod: string): void {
   void (async () => {
     try {
       const cache = await window.caches.open(WASM_CACHE_NAME);
-      if (await cache.match(brUrl)) {
+      if (await cache.match(decodedKey)) {
         warmed.add(mod);
         return;
       }
 
       void fetch(jsUrl, { priority: "low" } as RequestInit).catch(() => {});
 
-      const res = await fetch(brUrl, { priority: "low" } as RequestInit);
-      const encoding = (res.headers.get("content-encoding") || "").toLowerCase();
-      const contentType = (res.headers.get("content-type") || "").toLowerCase();
+      let cachedFromBr = false;
+      try {
+        const res = await fetch(brUrl, { priority: "low" } as RequestInit);
+        const encoding = (res.headers.get("content-encoding") || "").toLowerCase();
+        const contentType = (res.headers.get("content-type") || "").toLowerCase();
+        const brLen = Number(res.headers.get("content-length") || 0);
 
-      if (res.ok && encoding.includes("br") && !contentType.includes("text/html")) {
-        // The network layer decoded the body already; store normalized so
-        // boot.js reads decoded wasm from cache.
-        const normalized = new Response(res.body, {
-          headers: { "Content-Type": "application/wasm" },
-        });
-        await cache.put(brUrl, normalized);
-      } else {
-        await res.body?.cancel().catch(() => {});
+        if (
+          res.ok &&
+          res.body &&
+          encoding.includes("br") &&
+          !contentType.includes("text/html") &&
+          !(brLen > 0 && brLen < 100_000)
+        ) {
+          const normalized = new Response(res.body, {
+            headers: { "Content-Type": "application/wasm" },
+          });
+          await cache.put(decodedKey, normalized);
+          cachedFromBr = true;
+        } else {
+          await res.body?.cancel().catch(() => {});
+        }
+      } catch {
+        // Fall through to gzbin if Brotli download/decoding fails
+      }
+
+      if (!cachedFromBr) {
         const gzRes = await fetch(gzUrl, { priority: "low" } as RequestInit);
         const gzType = (gzRes.headers.get("content-type") || "").toLowerCase();
-        if (!gzRes.ok || gzType.includes("text/html")) {
+        if (!gzRes.ok || !gzRes.body || gzType.includes("text/html")) {
           return;
         }
         const gzLen = Number(gzRes.headers.get("content-length") || 0);
         if (gzLen > 0 && gzLen < 100_000) {
           return;
         }
-        await cache.put(gzUrl, gzRes);
+        if (typeof DecompressionStream === "function") {
+          const decoded = gzRes.body.pipeThrough(new DecompressionStream("gzip"));
+          await cache.put(
+            decodedKey,
+            new Response(decoded, { headers: { "Content-Type": "application/wasm" } }),
+          );
+        }
       }
 
       const keys = await cache.keys();
       const prefix = `${window.location.origin}/apps/${mod}/app_bg.wasm`;
       await Promise.all(
         keys
-          .filter((req) => req.url.startsWith(prefix) && req.url !== brUrl && req.url !== gzUrl)
+          .filter((req) => req.url.startsWith(prefix) && req.url !== decodedKey)
           .map((req) => cache.delete(req)),
       );
       warmed.add(mod);
@@ -93,50 +118,36 @@ export function prefetchModuleWasm(mod: string): void {
 }
 
 export function scheduleIdleWasmWarmup(): () => void {
-  if (shouldSkipPrefetch()) return () => {};
+  if (shouldSkipPrefetch() || !isFastConnection()) return () => {};
   let cancelled = false;
-  const timers: number[] = [];
-  const idleHandles: number[] = [];
+  let idleHandle: number | null = null;
 
   const w = window as Window & {
     requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
     cancelIdleCallback?: (id: number) => void;
   };
 
-  const schedule = (cb: () => void) => {
+  // Only warm up Yigüirro gently on fast web connections; Hormiga and Tucán
+  // prefetch on hover/focus so we never saturate CPU/bandwidth during startup.
+  const timer = window.setTimeout(() => {
+    if (cancelled) return;
+    const run = () => {
+      if (!cancelled) {
+        prefetchModuleWasm("yiguirro");
+      }
+    };
     if (typeof w.requestIdleCallback === "function") {
-      idleHandles.push(w.requestIdleCallback(cb, { timeout: 2000 }));
+      idleHandle = w.requestIdleCallback(run, { timeout: 3000 });
     } else {
-      cb();
+      run();
     }
-  };
-
-  ALL_MODULES.forEach((mod, index) => {
-    // Stagger module warmups so the first one (yiguirro) is not competing
-    // for bandwidth with the rest; extra modules only on fast connections.
-    timers.push(
-      window.setTimeout(
-        () => {
-          if (cancelled) return;
-          const run = () => {
-            if (cancelled) return;
-            if (index > 0 && !isFastConnection()) return;
-            prefetchModuleWasm(mod);
-          };
-          if (index === 0) {
-            schedule(run);
-          } else {
-            run();
-          }
-        },
-        1800 + index * 2500,
-      ),
-    );
-  });
+  }, 4000);
 
   return () => {
     cancelled = true;
-    timers.forEach((t) => window.clearTimeout(t));
-    idleHandles.forEach((id) => w.cancelIdleCallback?.(id));
+    window.clearTimeout(timer);
+    if (idleHandle !== null) {
+      w.cancelIdleCallback?.(idleHandle);
+    }
   };
 }
