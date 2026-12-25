@@ -164,7 +164,7 @@ export function EmbeddedCraftHost({
 
   const meta = MODULES_META[session.module];
   const initialThemeParam = initialThemeRef.current === "nocturne" ? "dark" : "light";
-  const iframeSrc = `${mountPath}?host=parent&author=CreativeCR${extraQuery}${forceWebgl ? "&webgl" : ""}&theme=${initialThemeParam}&v=20261224-perf6&r=${reloadNonce}`;
+  const iframeSrc = `${mountPath}?host=parent&author=CreativeCR${extraQuery}${forceWebgl ? "&webgl" : ""}&theme=${initialThemeParam}&v=20261225-slim1&r=${reloadNonce}`;
 
   useEffect(() => {
     cancelWasmPrefetch(session.module);

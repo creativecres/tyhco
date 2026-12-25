@@ -95,11 +95,7 @@ pub fn start() {
                     }
                     let bundled_catalog: &[(&str, &[u8])] = &[
                         ("PlusJakartaSans-Regular.ttf", include_bytes!("../../../../../fonts/PlusJakartaSans-Regular.ttf")),
-                        ("Inter-Regular.ttf", include_bytes!("../../../../../fonts/Inter-Regular.ttf")),
                         ("SpaceGrotesk-Variable.ttf", include_bytes!("../../../../../fonts/SpaceGrotesk-Variable.ttf")),
-                        ("SourceSans3-Regular.ttf", include_bytes!("../../../../../fonts/SourceSans3-Regular.ttf")),
-                        ("SourceSerif4-Regular.ttf", include_bytes!("../../../../../fonts/SourceSerif4-Regular.ttf")),
-                        ("JetBrainsMono-Regular.ttf", include_bytes!("../../../../../fonts/JetBrainsMono-Regular.ttf")),
                     ];
                     for &(font_name, font_bytes) in bundled_catalog {
                         let _ = wordcraft_fonts::FontDb::global().install_font(font_name, font_bytes);

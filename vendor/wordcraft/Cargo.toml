@@ -200,7 +200,7 @@ winit = { git = "https://github.com/storytold/winit.git", rev = "a517b3846ee8457
 
 [profile.wasm-release]
 inherits = "release"
-opt-level = "s"
+opt-level = "z"
 lto = "thin"
 codegen-units = 1
 debug = 0

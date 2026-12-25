@@ -1,6 +1,6 @@
 import { isTauriRuntime } from "./ipc";
 
-export const WASM_BUILD_VER = "20261224-perf6";
+export const WASM_BUILD_VER = "20261225-slim1";
 export const WASM_CACHE_NAME = "tyhco-wasm-v2";
 
 export type WasmModuleId = "yiguirro" | "hormiga" | "tucan";

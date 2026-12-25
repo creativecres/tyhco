@@ -108,10 +108,18 @@ fn locales(dir: &std::path::Path) -> Result<Vec<Locale>, String> {
     }
     let list = std::fs::read_dir(dir).map_err(|e| format!("{} is not a craft-i18n checkout ({e})", dir.display()))?;
     println!("cargo::rerun-if-changed={}", dir.display());
+    let wasm_slim = std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("wasm32")
+        && std::env::var("CRAFT_I18N_ALL").as_deref() != Ok("1");
     let mut out = Vec::new();
     for entry in list.flatten() {
         let path = entry.path();
         let Some(code) = path.file_name().and_then(std::ffi::OsStr::to_str).map(str::to_string) else { continue };
+        if wasm_slim {
+            let lower = code.to_ascii_lowercase();
+            if lower != "es" && !lower.starts_with("es-") && lower != "en" && !lower.starts_with("en-") {
+                continue;
+            }
+        }
         let app = path.join(APP_CATALOG);
         if !app.is_file() {
             continue;

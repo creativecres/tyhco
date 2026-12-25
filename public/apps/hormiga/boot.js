@@ -1,4 +1,4 @@
-const BUILD_VER = "20261224-perf6";
+const BUILD_VER = "20261225-slim1";
 const CACHE_NAME = "tyhco-wasm-v2";
 const DISPLAY_NAME = "Hormiga";
 const APP_ID = "hormiga";
@@ -28,7 +28,7 @@ const WASM_MIME = "application/wasm";
   } catch {}
 })();
 
-import init from "./app.js?v=20261224-perf6";
+import init from "./app.js?v=20261225-slim1";
 import { installTouchBridge } from "../touch-bridge.js?v=20261225-touch2";
 
 installTouchBridge("gridcraft_canvas");
