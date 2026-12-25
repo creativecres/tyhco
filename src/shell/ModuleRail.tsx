@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { MODULES_META, SuiteIcon } from "../lib/icons";
 import { useSuiteStore } from "../lib/store";
 import type { ModuleKind } from "../lib/types";
@@ -29,6 +29,7 @@ export function ModuleRail() {
   const setCommandPaletteOpen = useSuiteStore((s) => s.setCommandPaletteOpen);
   const focusMode = useSuiteStore((s) => s.focusMode);
   const toggleFocusMode = useSuiteStore((s) => s.toggleFocusMode);
+  const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
 
   const activeSession = sessions.find((s) => s.id === activeSessionId) ?? null;
   const showDiagButton = viewMode === "hub" || !activeSession;
@@ -140,6 +141,21 @@ export function ModuleRail() {
             </div>
           );
         })}
+
+        <button
+          type="button"
+          className="ccr-rail-btn ccr-rail-more-mobile"
+          data-active={mobileMoreOpen || undefined}
+          style={{ "--btn-accent": "#00A8FF" } as CSSProperties}
+          onClick={() => setMobileMoreOpen((v) => !v)}
+          aria-expanded={mobileMoreOpen}
+          title="Más opciones y documentos abiertos"
+        >
+          <span className="ccr-icon-plate">
+            <SuiteIcon icon="ph:sliders-horizontal" size={20} />
+          </span>
+          <span className="ccr-rail-btn-label">MÁS</span>
+        </button>
       </div>
 
       <div className="ccr-rail-group">
@@ -249,6 +265,187 @@ export function ModuleRail() {
           <span>LIC</span>
         </button>
       </div>
+
+      {mobileMoreOpen ? (
+        <div
+          className="ccr-mobile-sheet-backdrop"
+          onClick={() => setMobileMoreOpen(false)}
+          role="presentation"
+        >
+          <div
+            className="ccr-mobile-sheet"
+            role="dialog"
+            aria-label="Opciones y documentos de Tyhco"
+            onClick={(ev) => ev.stopPropagation()}
+          >
+            <div className="ccr-mobile-sheet-handle" aria-hidden="true" />
+            <div className="ccr-mobile-sheet-head">
+              <strong>Estación Tyhco</strong>
+              <button
+                type="button"
+                className="ccr-keycap"
+                onClick={() => setMobileMoreOpen(false)}
+                aria-label="Cerrar menú"
+              >
+                <SuiteIcon icon="ph:x" size={14} />
+              </button>
+            </div>
+
+            {sessions.length > 0 ? (
+              <div className="ccr-mobile-sheet-section">
+                <div className="ccr-mobile-sheet-label">
+                  Documentos abiertos ({sessions.length})
+                </div>
+                <div className="ccr-mobile-sheet-docs">
+                  {sessions.map((s, idx) => {
+                    const meta = MODULES_META[s.module];
+                    const isActive = viewMode === "editor" && s.id === activeSessionId;
+                    return (
+                      <div
+                        key={s.id}
+                        className="ccr-mobile-doc-pill"
+                        data-active={isActive || undefined}
+                        style={{ "--tab-accent": meta.accent } as CSSProperties}
+                        onClick={() => {
+                          void selectSession(s.id);
+                          setMobileMoreOpen(false);
+                        }}
+                      >
+                        <SuiteIcon icon={meta.iconName} size={16} />
+                        <span className="ccr-mobile-doc-title">
+                          {String(idx + 1).padStart(2, "0")} · {s.title}
+                          {s.dirty ? " ●" : ""}
+                        </span>
+                        <button
+                          type="button"
+                          className="ccr-mobile-doc-close"
+                          aria-label={`Cerrar ${s.title}`}
+                          onClick={(ev) => {
+                            ev.stopPropagation();
+                            void closeSession(s.id);
+                          }}
+                        >
+                          <SuiteIcon icon="ph:x" size={13} />
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : null}
+
+            <div className="ccr-mobile-sheet-section">
+              <div className="ccr-mobile-sheet-label">Acciones y herramientas</div>
+              <div className="ccr-mobile-sheet-grid">
+                <button
+                  type="button"
+                  className="ccr-mobile-action"
+                  onClick={() => {
+                    setMobileMoreOpen(false);
+                    void openFileDialog();
+                  }}
+                >
+                  <SuiteIcon icon="ph:folder-open" size={18} />
+                  <span>Abrir archivo</span>
+                </button>
+                {showFileButtons ? (
+                  <button
+                    type="button"
+                    className="ccr-mobile-action"
+                    disabled={!activeSession}
+                    onClick={() => {
+                      setMobileMoreOpen(false);
+                      void saveActiveSession(false);
+                    }}
+                  >
+                    <SuiteIcon icon="ph:floppy-disk" size={18} />
+                    <span>Guardar</span>
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  className="ccr-mobile-action"
+                  onClick={() => {
+                    setMobileMoreOpen(false);
+                    setCommandPaletteOpen(true);
+                  }}
+                >
+                  <SuiteIcon icon="ph:command" size={18} />
+                  <span>Paleta Ctrl+K</span>
+                </button>
+                <button
+                  type="button"
+                  className="ccr-mobile-action"
+                  data-active={focusMode || undefined}
+                  onClick={() => {
+                    setMobileMoreOpen(false);
+                    toggleFocusMode();
+                  }}
+                >
+                  <SuiteIcon icon="ph:corners-out" size={18} />
+                  <span>{focusMode ? "Salir de Foco" : "Pantalla completa"}</span>
+                </button>
+                <button
+                  type="button"
+                  className="ccr-mobile-action"
+                  onClick={() => {
+                    toggleTheme();
+                  }}
+                >
+                  <SuiteIcon icon={theme === "ivory" ? "ph:moon-stars" : "ph:sun"} size={18} />
+                  <span>{theme === "ivory" ? "Modo Nocturno" : "Modo Marfil"}</span>
+                </button>
+                <button
+                  type="button"
+                  className="ccr-mobile-action"
+                  onClick={() => {
+                    setMobileMoreOpen(false);
+                    openMcpDrawer("diagnostics");
+                  }}
+                >
+                  <SuiteIcon icon="ph:heartbeat" size={18} />
+                  <span>Versiones / Diag</span>
+                </button>
+                <button
+                  type="button"
+                  className="ccr-mobile-action"
+                  onClick={() => {
+                    setMobileMoreOpen(false);
+                    toggleMcpDrawer();
+                  }}
+                >
+                  <SuiteIcon icon="ph:terminal-window" size={18} />
+                  <span>Consola MCP</span>
+                </button>
+                {!standaloneModule ? (
+                  <button
+                    type="button"
+                    className="ccr-mobile-action"
+                    onClick={() => {
+                      setMobileMoreOpen(false);
+                      setViewMode("landing");
+                    }}
+                  >
+                    <SuiteIcon icon="ph:globe" size={18} />
+                    <span>Inicio / Descargas</span>
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  className="ccr-mobile-action"
+                  onClick={() => {
+                    setMobileMoreOpen(false);
+                    setLicensesModalOpen(true);
+                  }}
+                >
+                  <SuiteIcon icon="ph:scales" size={18} />
+                  <span>Licencias</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </aside>
   );
 }

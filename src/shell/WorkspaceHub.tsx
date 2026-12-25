@@ -66,7 +66,11 @@ export function WorkspaceHub() {
               className="ccr-led ccr-led--on"
               style={{ "--led-color": runtimeMode === "tauri" ? "#00E599" : "#FFB000" } as CSSProperties}
             />
-            {runtimeMode === "tauri" ? "MOTOR RUST · TAURI v2" : "VISTA PREVIA WEB (1420)"}
+            {runtimeMode === "tauri"
+              ? "MOTOR RUST · TAURI v2"
+              : typeof window !== "undefined" && window.location.hostname === "localhost"
+                ? "VISTA PREVIA WEB (1420)"
+                : "TYHCO ONLINE · LOCAL-FIRST"}
           </span>
           <button type="button" className="ccr-keycap" onClick={() => void openFileDialog()}>
             <SuiteIcon icon="ph:folder-open" size={15} />

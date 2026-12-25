@@ -1495,37 +1495,273 @@ a {
   }
 }
 
-/* --- Teléfonos (<=640px): rail compacto, paleta a ancho completo --- */
+/* --- Botón "MÁS" y hoja móvil (ocultos en escritorio) --- */
+.ccr-rail-more-mobile {
+  display: none;
+}
+
+.ccr-mobile-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  background: rgba(10, 14, 22, 0.52);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.ccr-mobile-sheet {
+  width: 100%;
+  max-width: 540px;
+  max-height: 78dvh;
+  overflow-y: auto;
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  border-top: 1px solid var(--border-subtle);
+  border-radius: 18px 18px 0 0;
+  padding: 10px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.32);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ccr-mobile-sheet-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border-subtle);
+  margin: 0 auto 2px;
+}
+
+.ccr-mobile-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-brand);
+  font-size: 15px;
+}
+
+.ccr-mobile-sheet-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ccr-mobile-sheet-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.ccr-mobile-sheet-docs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ccr-mobile-doc-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--tab-accent, var(--accent-active));
+  border-radius: 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.ccr-mobile-doc-pill[data-active="true"] {
+  background: color-mix(in srgb, var(--tab-accent, var(--accent-active)) 12%, var(--bg-surface));
+  border-color: var(--tab-accent, var(--accent-active));
+}
+
+.ccr-mobile-doc-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ccr-mobile-doc-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.ccr-mobile-sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ccr-mobile-action {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.ccr-mobile-action[data-active="true"] {
+  border-color: var(--accent-active);
+  background: color-mix(in srgb, var(--accent-active) 12%, var(--bg-surface));
+}
+
+/* --- Teléfonos (<=640px): barra de navegación inferior moderna + 100% ancho para editores --- */
 @media (max-width: 640px) {
   .ccr-shell {
-    grid-template-columns: 54px minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) 24px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .ccr-main-column {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .ccr-telemetry {
+    display: none;
   }
 
   .ccr-rail {
-    padding: 8px 3px;
-    gap: 6px;
+    grid-column: 1;
+    grid-row: 2;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: calc(58px + env(safe-area-inset-bottom, 0px));
+    padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px));
+    gap: 2px;
+    border-right: none;
+    border-top: 1px solid var(--border-subtle);
+    background: var(--bg-panel);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    z-index: 40;
+  }
+
+  .ccr-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ccr-rail-group:first-child {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    width: 100%;
+    gap: 2px;
+  }
+
+  .ccr-rail-group:last-child,
+  .ccr-rail-divider,
+  .ccr-rail-docs {
+    display: none;
+  }
+
+  .ccr-rail-module-slot {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .ccr-rail-more-mobile {
+    display: flex;
   }
 
   .ccr-rail-btn {
-    width: 46px;
-    padding: 5px 2px 4px;
+    width: auto;
+    min-width: 48px;
+    min-height: 48px;
+    padding: 4px 6px;
+    gap: 2px;
+    border-radius: 10px;
+    flex: 1 1 0;
+    max-width: 64px;
+  }
+
+  .ccr-rail-btn[data-active="true"] {
+    background: color-mix(in srgb, var(--btn-accent, var(--accent-active)) 14%, transparent);
+  }
+
+  .ccr-rail-btn .ccr-icon-plate {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
   }
 
   .ccr-rail-btn-label {
-    font-size: 8px;
+    font-size: 8.5px;
+    letter-spacing: 0.02em;
   }
 
-  .ccr-rail-utility {
-    width: 44px;
+  /* En modo foco en móvil ocultamos la barra inferior para 100% pantalla completa
+     y colocamos el botón de salida abajo-derecha sin tapar el Ribbon */
+  .ccr-shell[data-focus="true"] .ccr-rail {
+    display: none;
+  }
+
+  .ccr-focus-handle {
+    top: auto;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    right: 14px;
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
   }
 
   [cmdk-dialog] {
-    width: calc(100vw - 20px);
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 24px);
   }
 
   .ccr-hub {
-    padding: 10px 10px 20px;
+    padding: 12px 12px 24px;
+  }
+
+  .ccr-hub-banner {
+    padding: 14px;
+  }
+
+  .ccr-mcp-drawer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+    height: 55dvh;
+    z-index: 50;
   }
 }
 
