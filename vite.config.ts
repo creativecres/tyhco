@@ -30,6 +30,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           "vendor-ui": ["react", "react-dom", "zustand", "cmdk"],
+          "vendor-echarts": ["echarts"],
         },
       },
     },

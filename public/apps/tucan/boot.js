@@ -29,7 +29,7 @@ const WASM_MIME = "application/wasm";
 })();
 
 import init from "./app.js?v=20261224-perf6";
-import { installTouchBridge } from "../touch-bridge.js?v=20261224-keys1";
+import { installTouchBridge } from "../touch-bridge.js?v=20261225-touch2";
 
 installTouchBridge("deckcraft_canvas");
 
@@ -141,6 +141,9 @@ async function bootWasm() {
         !contentType.includes("text/html") &&
         !(brLen > 0 && brLen < 100_000)
       ) {
+        if (subEl) {
+          subEl.textContent = `Descargando y compilando motor ${DISPLAY_NAME}…`;
+        }
         if (cache) {
           const normalized = new Response(res.clone().body, {
             headers: { "Content-Type": WASM_MIME },
@@ -150,7 +153,7 @@ async function bootWasm() {
             .then(() => pruneOldCache(cache, decodedCacheKey))
             .catch(() => {});
         }
-        await init({ module_or_path: wrapNetworkProgress(res) });
+        await init({ module_or_path: res });
         return;
       }
       await res.body?.cancel().catch(() => {});

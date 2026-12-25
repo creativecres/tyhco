@@ -1,9 +1,21 @@
+import { lazy, Suspense } from "react";
 import type { SessionSummary } from "../lib/types";
-import { BoardEditor } from "./board/BoardEditor";
-import { ColibriEditor } from "./colibri/ColibriEditor";
-import { HormigaEditor } from "./hormiga/HormigaEditor";
-import { TucanEditor } from "./tucan/TucanEditor";
-import { YiguirroEditor } from "./yiguirro/YiguirroEditor";
+
+const YiguirroEditor = lazy(() =>
+  import("./yiguirro/YiguirroEditor").then((m) => ({ default: m.YiguirroEditor })),
+);
+const HormigaEditor = lazy(() =>
+  import("./hormiga/HormigaEditor").then((m) => ({ default: m.HormigaEditor })),
+);
+const TucanEditor = lazy(() =>
+  import("./tucan/TucanEditor").then((m) => ({ default: m.TucanEditor })),
+);
+const BoardEditor = lazy(() =>
+  import("./board/BoardEditor").then((m) => ({ default: m.BoardEditor })),
+);
+const ColibriEditor = lazy(() =>
+  import("./colibri/ColibriEditor").then((m) => ({ default: m.ColibriEditor })),
+);
 
 interface EditorStageProps {
   sessions: SessionSummary[];
@@ -29,7 +41,8 @@ function renderEditor(session: SessionSummary) {
 /**
  * Keeps every open session mounted in the DOM and switches visibility via CSS so
  * tabbing between Yigüirro, Hormiga, Tucán, Tablero, and Hub is instantaneous (0 ms)
- * without ever reloading WebAssembly apps.
+ * without ever reloading WebAssembly apps. Editors load on demand so heavy deps
+ * like ECharts (~1 MB) never block initial page load.
  */
 export function EditorStage({ sessions, activeSessionId, visible }: EditorStageProps) {
   return (
@@ -47,7 +60,24 @@ export function EditorStage({ sessions, activeSessionId, visible }: EditorStageP
             data-active={isCurrent}
             aria-hidden={!isCurrent}
           >
-            {renderEditor(session)}
+            <Suspense
+              fallback={
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    height: "100%",
+                    fontSize: "13px",
+                    opacity: 0.72,
+                  }}
+                >
+                  Cargando módulo…
+                </div>
+              }
+            >
+              {renderEditor(session)}
+            </Suspense>
           </div>
         );
       })}

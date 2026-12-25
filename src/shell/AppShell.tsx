@@ -1,16 +1,25 @@
 import { getCurrentWebview } from "@tauri-apps/api/webview";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { EditorStage } from "../editors/EditorStage";
 import { MODULES_META, SuiteIcon } from "../lib/icons";
 import { isTauriRuntime } from "../lib/ipc";
 import { useSuiteStore } from "../lib/store";
-import { CommandPalette } from "./CommandPalette";
-import { LandingView } from "./LandingView";
-import { LicensesPage } from "./LicensesPage";
-import { McpDrawer } from "./McpDrawer";
 import { ModuleRail } from "./ModuleRail";
 import { TelemetryBar } from "./TelemetryBar";
 import { WorkspaceHub } from "./WorkspaceHub";
+
+const CommandPalette = lazy(() =>
+  import("./CommandPalette").then((m) => ({ default: m.CommandPalette })),
+);
+const LandingView = lazy(() =>
+  import("./LandingView").then((m) => ({ default: m.LandingView })),
+);
+const LicensesPage = lazy(() =>
+  import("./LicensesPage").then((m) => ({ default: m.LicensesPage })),
+);
+const McpDrawer = lazy(() =>
+  import("./McpDrawer").then((m) => ({ default: m.McpDrawer })),
+);
 
 export function AppShell() {
   const theme = useSuiteStore((s) => s.theme);
@@ -20,6 +29,8 @@ export function AppShell() {
   const lastError = useSuiteStore((s) => s.lastError);
   const standaloneModule = useSuiteStore((s) => s.standaloneModule);
 
+  const commandPaletteOpen = useSuiteStore((s) => s.commandPaletteOpen);
+  const mcpDrawerOpen = useSuiteStore((s) => s.mcpDrawerOpen);
   const bootstrap = useSuiteStore((s) => s.bootstrap);
   const setCommandPaletteOpen = useSuiteStore((s) => s.setCommandPaletteOpen);
   const saveActiveSession = useSuiteStore((s) => s.saveActiveSession);
@@ -157,8 +168,14 @@ export function AppShell() {
   if (viewMode === "licenses") {
     return (
       <div className="ccr-landing-shell" data-theme={theme} data-module="workspace">
-        <LicensesPage />
-        <CommandPalette />
+        <Suspense fallback={null}>
+          <LicensesPage />
+        </Suspense>
+        {commandPaletteOpen ? (
+          <Suspense fallback={null}>
+            <CommandPalette />
+          </Suspense>
+        ) : null}
         {lastError && (
           <div className="ccr-error-toast" role="alert">
             <span>{lastError}</span>
@@ -174,8 +191,14 @@ export function AppShell() {
   if (viewMode === "landing") {
     return (
       <div className="ccr-landing-shell" data-theme={theme} data-module="workspace">
-        <LandingView />
-        <CommandPalette />
+        <Suspense fallback={null}>
+          <LandingView />
+        </Suspense>
+        {commandPaletteOpen ? (
+          <Suspense fallback={null}>
+            <CommandPalette />
+          </Suspense>
+        ) : null}
         {lastError && (
           <div className="ccr-error-toast" role="alert">
             <span>{lastError}</span>
@@ -222,11 +245,19 @@ export function AppShell() {
           </main>
         </div>
 
-        <McpDrawer />
+        {mcpDrawerOpen ? (
+          <Suspense fallback={null}>
+            <McpDrawer />
+          </Suspense>
+        ) : null}
       </div>
 
       <TelemetryBar />
-      <CommandPalette />
+      {commandPaletteOpen ? (
+        <Suspense fallback={null}>
+          <CommandPalette />
+        </Suspense>
+      ) : null}
 
       {dragActive ? (
         <div className="ccr-drop-overlay" aria-live="polite">

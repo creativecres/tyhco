@@ -27,6 +27,7 @@ import {
   writeFileBytes,
 } from "../lib/ipc";
 import { useSuiteStore } from "../lib/store";
+import { cancelWasmPrefetch } from "../lib/wasmPrefetch";
 import type { CommandDescriptor, SessionSummary } from "../lib/types";
 
 interface EmbeddedCraftHostProps {
@@ -166,8 +167,9 @@ export function EmbeddedCraftHost({
   const iframeSrc = `${mountPath}?host=parent&author=CreativeCR${extraQuery}${forceWebgl ? "&webgl" : ""}&theme=${initialThemeParam}&v=20261224-perf6&r=${reloadNonce}`;
 
   useEffect(() => {
+    cancelWasmPrefetch(session.module);
     openedInitialRef.current = false;
-  }, [session.id, forceWebgl, reloadNonce]);
+  }, [session.id, session.module, forceWebgl, reloadNonce]);
 
   useEffect(() => {
     const postOpenToFrame = (win: Window, name: string, bytes: Uint8Array) => {

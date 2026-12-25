@@ -5,8 +5,17 @@ export const WASM_CACHE_NAME = "tyhco-wasm-v2";
 
 export type WasmModuleId = "yiguirro" | "hormiga" | "tucan";
 
-const inFlight = new Set<WasmModuleId>();
+const inFlight = new Map<WasmModuleId, AbortController>();
 const warmed = new Set<WasmModuleId>();
+
+export function cancelWasmPrefetch(mod: string): void {
+  if (!isWasmModule(mod)) return;
+  const ctrl = inFlight.get(mod);
+  if (ctrl) {
+    ctrl.abort();
+    inFlight.delete(mod);
+  }
+}
 
 interface NetworkInformationLike {
   saveData?: boolean;
@@ -40,7 +49,9 @@ export function prefetchModuleWasm(mod: string): void {
   if (!isWasmModule(mod)) return;
   if (warmed.has(mod) || inFlight.has(mod) || shouldSkipPrefetch()) return;
 
-  inFlight.add(mod);
+  const controller = new AbortController();
+  inFlight.set(mod, controller);
+  const { signal } = controller;
   const decodedKey = new URL(`/apps/${mod}/app_bg.wasm?v=${WASM_BUILD_VER}`, window.location.origin).href;
   const brUrl = new URL(`/apps/${mod}/app_bg.wasm.br?v=${WASM_BUILD_VER}`, window.location.origin).href;
   const gzUrl = new URL(`/apps/${mod}/app_bg.wasm.gzbin?v=${WASM_BUILD_VER}`, window.location.origin).href;
@@ -54,11 +65,11 @@ export function prefetchModuleWasm(mod: string): void {
         return;
       }
 
-      void fetch(jsUrl, { priority: "low" } as RequestInit).catch(() => {});
+      void fetch(jsUrl, { priority: "low", signal } as RequestInit).catch(() => {});
 
       let cachedFromBr = false;
       try {
-        const res = await fetch(brUrl, { priority: "low" } as RequestInit);
+        const res = await fetch(brUrl, { priority: "low", signal } as RequestInit);
         const encoding = (res.headers.get("content-encoding") || "").toLowerCase();
         const contentType = (res.headers.get("content-type") || "").toLowerCase();
         const brLen = Number(res.headers.get("content-length") || 0);
@@ -83,7 +94,7 @@ export function prefetchModuleWasm(mod: string): void {
       }
 
       if (!cachedFromBr) {
-        const gzRes = await fetch(gzUrl, { priority: "low" } as RequestInit);
+        const gzRes = await fetch(gzUrl, { priority: "low", signal } as RequestInit);
         const gzType = (gzRes.headers.get("content-type") || "").toLowerCase();
         if (!gzRes.ok || !gzRes.body || gzType.includes("text/html")) {
           return;

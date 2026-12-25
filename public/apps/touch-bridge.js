@@ -74,6 +74,30 @@ export function installTouchBridge(canvasId) {
     canvas.dispatchEvent(ev);
   }
 
+  function dispatchSynthPointer(type, x, y, opts = {}) {
+    const PointerCtor = typeof PointerEvent === "function" ? PointerEvent : MouseEvent;
+    const ev = new PointerCtor(type, {
+      bubbles: true,
+      cancelable: true,
+      view: window,
+      pointerId: 1,
+      pointerType: "mouse",
+      isPrimary: true,
+      clientX: x,
+      clientY: y,
+      screenX: x,
+      screenY: y,
+      button: opts.button ?? 0,
+      buttons: opts.buttons ?? 0,
+      ctrlKey: Boolean(opts.ctrlKey),
+      shiftKey: Boolean(opts.shiftKey),
+      altKey: Boolean(opts.altKey),
+      metaKey: Boolean(opts.metaKey),
+    });
+    Object.defineProperty(ev, "__tyhcoSynth", { value: true });
+    canvas.dispatchEvent(ev);
+  }
+
   function dispatchSynthWheel(x, y, deltaX, deltaY, ctrlKey = false) {
     const ev = new WheelEvent("wheel", {
       bubbles: true,
@@ -131,6 +155,7 @@ export function installTouchBridge(canvasId) {
   canvas.addEventListener(
     "pointerdown",
     (ev) => {
+      if (ev.__tyhcoSynth) return;
       if (ev.pointerType !== "touch" && ev.pointerType !== "pen") return;
       lastTouchTimestamp = performance.now();
       ev.preventDefault();
@@ -148,7 +173,7 @@ export function installTouchBridge(canvasId) {
       if (activePointers.size === 2) {
         clearLongPress();
         if (mouseDownSent) {
-          dispatchSynthMouse("mouseup", startX, startY, { button: 0, buttons: 0 });
+          dispatchSynthPointer("pointerup", startX, startY, { button: 0, buttons: 0 });
           mouseDownSent = false;
         }
         twoFingerMode = true;
@@ -177,9 +202,9 @@ export function installTouchBridge(canvasId) {
         }
       }
 
-      // Send hover move + primary press so egui registers exact button/menu/cell hit
+      // Send hover move + primary pointerdown so eframe 0.37 registers exact tab/button/menu/cell hit
       dispatchSynthMouse("mousemove", startX, startY, { button: 0, buttons: 0 });
-      dispatchSynthMouse("mousedown", startX, startY, { button: 0, buttons: 1 });
+      dispatchSynthPointer("pointerdown", startX, startY, { button: 0, buttons: 1 });
       mouseDownSent = true;
 
       clearLongPress();
@@ -187,9 +212,10 @@ export function installTouchBridge(canvasId) {
         longPressTimer = null;
         if (!movedBeyondSlop && mouseDownSent && !twoFingerMode) {
           longPressFired = true;
-          dispatchSynthMouse("mouseup", startX, startY, { button: 0, buttons: 0 });
+          dispatchSynthPointer("pointerup", startX, startY, { button: 0, buttons: 0 });
           mouseDownSent = false;
-          dispatchSynthMouse("contextmenu", startX, startY, { button: 2, buttons: 2 });
+          dispatchSynthPointer("pointerdown", startX, startY, { button: 2, buttons: 2 });
+          dispatchSynthPointer("pointerup", startX, startY, { button: 2, buttons: 0 });
         }
       }, LONG_PRESS_MS);
     },
@@ -199,6 +225,7 @@ export function installTouchBridge(canvasId) {
   canvas.addEventListener(
     "pointermove",
     (ev) => {
+      if (ev.__tyhcoSynth) return;
       if (ev.pointerType !== "touch" && ev.pointerType !== "pen") return;
       if (!activePointers.has(ev.pointerId)) return;
       lastTouchTimestamp = performance.now();
@@ -243,6 +270,7 @@ export function installTouchBridge(canvasId) {
   );
 
   function finishPointer(ev, cancelled = false) {
+    if (ev.__tyhcoSynth) return;
     if (ev.pointerType !== "touch" && ev.pointerType !== "pen") return;
     if (!activePointers.has(ev.pointerId)) return;
     lastTouchTimestamp = performance.now();
@@ -271,7 +299,8 @@ export function installTouchBridge(canvasId) {
     const endY = movedBeyondSlop ? ev.clientY : startY;
 
     if (mouseDownSent) {
-      dispatchSynthMouse("mouseup", endX, endY, { button: 0, buttons: 0 });
+      dispatchSynthMouse("mousemove", endX, endY, { button: 0, buttons: 1 });
+      dispatchSynthPointer("pointerup", endX, endY, { button: 0, buttons: 0 });
       mouseDownSent = false;
 
       if (!cancelled && !longPressFired && !movedBeyondSlop) {

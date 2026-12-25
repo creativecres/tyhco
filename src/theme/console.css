@@ -1550,9 +1550,27 @@ iframe.ccr-embedded-iframe {
 
 /* --- Puntero táctil (incluye dispositivos híbridos con pantalla táctil + touchpad) --- */
 @media (pointer: coarse), (any-pointer: coarse) {
+  .ccr-rail {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
   .ccr-rail-btn {
     min-width: 44px;
     min-height: 44px;
+  }
+
+  .ccr-rail-doc {
+    min-width: 44px;
+    min-height: 36px;
+    padding: 0 6px;
+    touch-action: manipulation;
+  }
+
+  .ccr-rail-doc-close {
+    opacity: 0.75;
+    width: 22px;
+    height: 22px;
   }
 
   .ccr-rail-utility {
