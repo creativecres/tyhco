@@ -1,26 +1,34 @@
 import { execSync } from 'node:child_process';
-import { existsSync, readdirSync, rmSync, statSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { cpSync, existsSync, rmSync } from 'node:fs';
+import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-execSync('npm run build', { cwd: root, stdio: 'inherit' });
+if (!process.argv.includes('--skip-build')) {
+  execSync('npm run build', { cwd: root, stdio: 'inherit' });
+}
 
-function removeWasmBr(dir) {
-  if (!existsSync(dir)) return;
-  for (const entry of readdirSync(dir)) {
-    const full = join(dir, entry);
-    const st = statSync(full);
-    if (st.isDirectory()) {
-      removeWasmBr(full);
-    } else if (entry.endsWith('.wasm.br')) {
-      rmSync(full, { force: true });
+const webDist = join(root, 'dist');
+const tauriDist = join(root, 'dist-tauri');
+
+if (existsSync(tauriDist)) {
+  rmSync(tauriDist, { recursive: true, force: true });
+}
+
+// Mirror dist/ -> dist-tauri/ excluding .wasm.br (only needed for HTTP Content-Encoding)
+// and releases/ (avoid embedding installers inside themselves), while keeping dist/ 100% intact for web deploys.
+cpSync(webDist, tauriDist, {
+  recursive: true,
+  filter(src) {
+    const rel = relative(webDist, src).replace(/\\/g, '/');
+    if (rel === 'releases' || rel.startsWith('releases/')) {
+      return false;
     }
-  }
-}
+    if (rel.endsWith('.wasm.br')) {
+      return false;
+    }
+    return true;
+  },
+});
 
-removeWasmBr(join(root, 'dist', 'apps'));
-const releasesDir = join(root, 'dist', 'releases');
-if (existsSync(releasesDir)) {
-  rmSync(releasesDir, { recursive: true, force: true });
-}
+console.log('[prepare-tauri-dist] Prepared dist-tauri/ without modifying dist/ (.wasm.br preserved).');
