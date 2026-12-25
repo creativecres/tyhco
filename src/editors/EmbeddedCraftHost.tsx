@@ -288,7 +288,6 @@ export function EmbeddedCraftHost({
           const api = getPageApi(frameWin, appId);
           if (api?.execute) {
             void api.execute("ui.collapseRibbon", {}).catch(() => {});
-            void api.execute("view.zoom", { mode: "pageWidth" }).catch(() => {});
           }
         }
 
