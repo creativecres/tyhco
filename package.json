@@ -9,6 +9,7 @@
     "build": "tsc --noEmit && vite build && node scripts/prepare-web-wasm.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
+    "verify:prod": "node scripts/verify-prod.mjs",
     "tauri": "tauri"
   },
   "dependencies": {
