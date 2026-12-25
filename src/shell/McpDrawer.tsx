@@ -10,7 +10,12 @@ import {
   markVersionNow,
   type DocVersion,
 } from "../lib/versions";
-import { boardApi, formatIpcError } from "../lib/ipc";
+import {
+  boardApi,
+  formatIpcError,
+  getColibriProjectForSession,
+  setColibriProjectForSession,
+} from "../lib/ipc";
 import { getEmbeddedBridge } from "../lib/embeddedRegistry";
 
 function VersionHistoryPane({ sessionId }: { sessionId: string }) {
@@ -38,7 +43,22 @@ function VersionHistoryPane({ sessionId }: { sessionId: string }) {
     if (!session) return;
     setBusy(true);
     try {
-      const draft = await loadDraft(draftKey);
+      let draft = await loadDraft(draftKey);
+      if (!draft && session.module === "colibri") {
+        const proj = getColibriProjectForSession(session.id);
+        if (proj) {
+          draft = {
+            key: draftKey,
+            sessionId: session.id,
+            module: "colibri",
+            title: session.title,
+            path: session.path ?? null,
+            updatedAt: new Date().toISOString(),
+            content: JSON.stringify(proj),
+            contentFormat: "text",
+          };
+        }
+      }
       if (draft) {
         await markVersionNow(draft);
         refresh();
@@ -61,6 +81,14 @@ function VersionHistoryPane({ sessionId }: { sessionId: string }) {
       if (session.module === "board") {
         const parsed = JSON.parse(latest.content) as Record<string, unknown>;
         await boardApi.executeCommand(session.id, "board.loadDocument", parsed);
+      } else if (session.module === "colibri") {
+        const parsed = JSON.parse(latest.content) as Record<string, unknown>;
+        setColibriProjectForSession(session.id, parsed);
+        window.dispatchEvent(
+          new CustomEvent("tyhco:colibri-restore", {
+            detail: { sessionId: session.id, project: parsed },
+          }),
+        );
       } else {
         const bridge = getEmbeddedBridge(session.id);
         if (!bridge) throw new Error("Motor no listo");

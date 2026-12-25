@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { buildDraftKey, getAutosaveEnabled, saveDraft } from "../../lib/autosave";
 import { getEmbeddedBridge, waitForEmbeddedBridge } from "../../lib/embeddedRegistry";
 import {
   exportCompatibilityCopy,
@@ -206,6 +207,43 @@ export function ColibriEditor({ session }: ColibriEditorProps) {
     saveColibriRecent(project, session.id);
     setRecents(loadColibriRecents());
   }, [project, session.id]);
+
+  // Autosave draft & version snapshots for Colibrí BI (same pipeline as Yigüirro/Hormiga/Tucán/Tablero)
+  useEffect(() => {
+    if (!getAutosaveEnabled()) return;
+    const draftKey = buildDraftKey("colibri", session.id, session.path);
+    const timer = window.setTimeout(() => {
+      void saveDraft({
+        key: draftKey,
+        sessionId: session.id,
+        module: "colibri",
+        title: project.title || session.title,
+        path: session.path ?? null,
+        updatedAt: new Date().toISOString(),
+        content: JSON.stringify(project),
+        contentFormat: "text",
+      });
+    }, 1200);
+    return () => window.clearTimeout(timer);
+  }, [project, session.id, session.path, session.title]);
+
+  // Listen for version restores triggered from McpDrawer -> VersionHistoryPane
+  useEffect(() => {
+    const onRestore = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ sessionId: string; project: ColibriProject }>).detail;
+      if (!detail || detail.sessionId !== session.id || !detail.project) return;
+      const restored = detail.project;
+      setProject(restored);
+      setActivePageId(restored.pages[0]?.id ?? "");
+      setSelectedVisualId(restored.pages[0]?.visuals[0]?.id ?? null);
+      setDataTableId(restored.tables[0]?.id ?? "");
+      setCrossFilter(null);
+      setColibriProjectForSession(session.id, restored);
+      touchColibriSession(session.id, true);
+    };
+    window.addEventListener("tyhco:colibri-restore", onRestore);
+    return () => window.removeEventListener("tyhco:colibri-restore", onRestore);
+  }, [session.id]);
 
   const mutateProject = useCallback(
     (updater: (prev: ColibriProject) => ColibriProject, markDirty = true) => {
