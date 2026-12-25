@@ -284,6 +284,14 @@ export function EmbeddedCraftHost({
         });
         onReadyRef.current?.(cur.id);
 
+        if (cur.module === "yiguirro" && window.innerWidth <= 640) {
+          const api = getPageApi(frameWin, appId);
+          if (api?.execute) {
+            void api.execute("ui.collapseRibbon", {}).catch(() => {});
+            void api.execute("view.zoom", { mode: "pageWidth" }).catch(() => {});
+          }
+        }
+
         if (builtInAutosaveRef.current) {
           const dKey = buildDraftKey(cur.module, cur.id, cur.path);
           void (async () => {

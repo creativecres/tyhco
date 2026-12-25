@@ -4,6 +4,7 @@ import { EditorStage } from "../editors/EditorStage";
 import { MODULES_META, SuiteIcon } from "../lib/icons";
 import { isTauriRuntime } from "../lib/ipc";
 import { useSuiteStore } from "../lib/store";
+import { MobileAppBar } from "./MobileAppBar";
 import { ModuleRail } from "./ModuleRail";
 import { TelemetryBar } from "./TelemetryBar";
 import { WorkspaceHub } from "./WorkspaceHub";
@@ -219,6 +220,7 @@ export function AppShell() {
       data-focus={focusMode || undefined}
       data-chrome-peek={chromePeek || undefined}
     >
+      <MobileAppBar />
       <ModuleRail />
 
       <div className="ccr-main-column">
