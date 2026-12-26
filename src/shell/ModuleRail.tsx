@@ -78,8 +78,9 @@ export function ModuleRail() {
                 data-active={isModuleActive}
                 data-open={hasOpenChannel}
                 style={{ "--btn-accent": meta.accent } as CSSProperties}
-                onPointerEnter={() => prefetchModuleWasm(mod)}
-                onFocus={() => prefetchModuleWasm(mod)}
+                onPointerEnter={() => void prefetchModuleWasm(mod)}
+                onPointerDown={() => void prefetchModuleWasm(mod)}
+                onFocus={() => void prefetchModuleWasm(mod)}
                 onClick={() => void activateModuleChannel(mod)}
                 title={`${meta.name} (${meta.formats})`}
               >

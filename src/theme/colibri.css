@@ -1732,11 +1732,60 @@
   gap: 12px;
 }
 
+/* --- Pantallas táctiles (monitores táctiles de escritorio, tablets y móviles) --- */
+@media (pointer: coarse), (any-pointer: coarse) {
+  .ccr-col-card-actions {
+    opacity: 1;
+  }
+
+  .ccr-col-tab-btn,
+  .ccr-col-tool-btn,
+  .ccr-col-view-btn,
+  .ccr-col-slicer-chip,
+  .ccr-col-icon-mini {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ccr-col-tab-btn {
+    min-height: 36px;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .ccr-col-tool-btn {
+    min-height: 38px;
+  }
+
+  .ccr-col-icon-mini {
+    min-width: 30px;
+    min-height: 30px;
+  }
+}
+
 /* --- Colibrí BI Móvil (<=640px): estilo Power BI Mobile, 1 columna limpia --- */
 @media (max-width: 640px) {
   .ccr-col-ribbon,
-  .ccr-col-pane-tab-collapsed {
-    display: none;
+  .ccr-col-pane-tab-collapsed,
+  .ccr-col-pane[data-open="false"] {
+    display: none !important;
+  }
+
+  .ccr-col-right-dock:not(:has(.ccr-col-pane[data-open="true"])) {
+    display: none !important;
+  }
+
+  .ccr-col-right-dock {
+    width: 100%;
+    max-height: 46dvh;
+    overflow-y: auto;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .ccr-col-pane[data-open="true"],
+  .ccr-col-pane[data-open="true"] .ccr-col-pane-content {
+    width: 100% !important;
+    border-left: none;
   }
 
   .ccr-col-body {

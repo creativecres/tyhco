@@ -45,9 +45,9 @@ export function isWasmModule(mod: string): mod is WasmModuleId {
   return mod === "yiguirro" || mod === "hormiga" || mod === "tucan";
 }
 
-export function prefetchModuleWasm(mod: string): void {
-  if (!isWasmModule(mod)) return;
-  if (warmed.has(mod) || inFlight.has(mod) || shouldSkipPrefetch()) return;
+export function prefetchModuleWasm(mod: string): Promise<void> {
+  if (!isWasmModule(mod)) return Promise.resolve();
+  if (warmed.has(mod) || inFlight.has(mod) || shouldSkipPrefetch()) return Promise.resolve();
 
   const controller = new AbortController();
   inFlight.set(mod, controller);
@@ -57,7 +57,7 @@ export function prefetchModuleWasm(mod: string): void {
   const gzUrl = new URL(`/apps/${mod}/app_bg.wasm.gzbin?v=${WASM_BUILD_VER}`, window.location.origin).href;
   const jsUrl = new URL(`/apps/${mod}/app.js?v=${WASM_BUILD_VER}`, window.location.origin).href;
 
-  void (async () => {
+  return (async () => {
     try {
       const cache = await window.caches.open(WASM_CACHE_NAME);
       if (await cache.match(decodedKey)) {
@@ -138,21 +138,27 @@ export function scheduleIdleWasmWarmup(): () => void {
     cancelIdleCallback?: (id: number) => void;
   };
 
-  // Only warm up Yigüirro gently on fast web connections; Hormiga and Tucán
-  // prefetch on hover/focus so we never saturate CPU/bandwidth during startup.
-  const timer = window.setTimeout(() => {
-    if (cancelled) return;
-    const run = () => {
-      if (!cancelled) {
-        prefetchModuleWasm("yiguirro");
-      }
+  // Warm up Yigüirro -> Hormiga -> Tucán sequentially when idle on fast connections
+  // so touchscreens (which have no hover before tap) still open every WASM module quickly.
+  const queue: WasmModuleId[] = ["yiguirro", "hormiga", "tucan"];
+  const runNext = (idx: number) => {
+    if (cancelled || idx >= queue.length) return;
+    const step = () => {
+      if (cancelled) return;
+      void prefetchModuleWasm(queue[idx]).finally(() => {
+        if (!cancelled) {
+          window.setTimeout(() => runNext(idx + 1), 1200);
+        }
+      });
     };
     if (typeof w.requestIdleCallback === "function") {
-      idleHandle = w.requestIdleCallback(run, { timeout: 3000 });
+      idleHandle = w.requestIdleCallback(step, { timeout: 2500 });
     } else {
-      run();
+      step();
     }
-  }, 4000);
+  };
+
+  const timer = window.setTimeout(() => runNext(0), 1500);
 
   return () => {
     cancelled = true;

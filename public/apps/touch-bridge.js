@@ -202,8 +202,9 @@ export function installTouchBridge(canvasId) {
         }
       }
 
-      // Send hover move + primary pointerdown so eframe 0.37 registers exact tab/button/menu/cell hit
+      // Send hover move (both mouse + pointer) + primary pointerdown so eframe 0.37 registers exact tab/button/menu/cell hit
       dispatchSynthMouse("mousemove", startX, startY, { button: 0, buttons: 0 });
+      dispatchSynthPointer("pointermove", startX, startY, { button: 0, buttons: 0 });
       dispatchSynthPointer("pointerdown", startX, startY, { button: 0, buttons: 1 });
       mouseDownSent = true;
 
@@ -265,6 +266,10 @@ export function installTouchBridge(canvasId) {
         button: 0,
         buttons: mouseDownSent ? 1 : 0,
       });
+      dispatchSynthPointer("pointermove", ev.clientX, ev.clientY, {
+        button: 0,
+        buttons: mouseDownSent ? 1 : 0,
+      });
     },
     { capture: true },
   );
@@ -300,6 +305,7 @@ export function installTouchBridge(canvasId) {
 
     if (mouseDownSent) {
       dispatchSynthMouse("mousemove", endX, endY, { button: 0, buttons: 1 });
+      dispatchSynthPointer("pointermove", endX, endY, { button: 0, buttons: 1 });
       dispatchSynthPointer("pointerup", endX, endY, { button: 0, buttons: 0 });
       mouseDownSent = false;
 

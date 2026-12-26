@@ -1,4 +1,4 @@
-const SHELL_VER = "20261226-sw11";
+const SHELL_VER = "20261226-sw12";
 const SHELL_CACHE = `tyhco-shell-${SHELL_VER}`;
 const RUNTIME_CACHE = `tyhco-runtime-${SHELL_VER}`;
 const PRECACHE_URLS = ["/", "/index.html", "/manifest.webmanifest", "/tyhco-512.png"];

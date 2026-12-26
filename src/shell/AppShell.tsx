@@ -72,8 +72,20 @@ export function AppShell() {
         setChromePeek(false);
       }
     };
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.pointerType === "mouse") return;
+      if (event.clientY <= 44) {
+        setChromePeek(true);
+      } else if (event.clientY > 140) {
+        setChromePeek(false);
+      }
+    };
     window.addEventListener("mousemove", onMove);
-    return () => window.removeEventListener("mousemove", onMove);
+    window.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("pointerdown", onPointerDown);
+    };
   }, [focusMode]);
 
   useEffect(() => {

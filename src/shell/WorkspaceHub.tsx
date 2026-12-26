@@ -124,8 +124,9 @@ export function WorkspaceHub() {
                   type="button"
                   className="ccr-keycap ccr-keycap--accent"
                   style={{ "--accent-active": meta.accent, justifyContent: "center" } as CSSProperties}
-                  onPointerEnter={() => prefetchModuleWasm(mod)}
-                  onFocus={() => prefetchModuleWasm(mod)}
+                  onPointerEnter={() => void prefetchModuleWasm(mod)}
+                  onPointerDown={() => void prefetchModuleWasm(mod)}
+                  onFocus={() => void prefetchModuleWasm(mod)}
                   onClick={() => void createSession(mod)}
                 >
                   <SuiteIcon icon="ph:plus" size={14} />
