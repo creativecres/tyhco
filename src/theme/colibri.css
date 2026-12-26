@@ -1734,7 +1734,8 @@
 
 /* --- Colibrí BI Móvil (<=640px): estilo Power BI Mobile, 1 columna limpia --- */
 @media (max-width: 640px) {
-  .ccr-col-ribbon {
+  .ccr-col-ribbon,
+  .ccr-col-pane-tab-collapsed {
     display: none;
   }
 

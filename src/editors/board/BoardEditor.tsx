@@ -86,6 +86,20 @@ export function BoardEditor({ session }: BoardEditorProps) {
   const [searchOpen, setSearchOpen] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [newCheckInputs, setNewCheckInputs] = useState<Record<string, string>>({});
+  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(
+    () => typeof window !== "undefined" && window.matchMedia("(max-width: 640px)").matches,
+  );
+  const [mobileBoardMode, setMobileBoardMode] = useState<"cards" | "canvas">("cards");
+  const mobileAutoFittedRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(max-width: 640px)");
+    const onChange = (ev: MediaQueryListEvent) => setIsMobileViewport(ev.matches);
+    setIsMobileViewport(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   const canvasRef = useRef<HTMLDivElement | null>(null);
   const imageInputRef = useRef<HTMLInputElement | null>(null);
@@ -393,13 +407,30 @@ export function BoardEditor({ session }: BoardEditorProps) {
     const minY = Math.min(...board.nodes.map((n) => n.y));
     const maxX = Math.max(...board.nodes.map((n) => n.x + n.w));
     const maxY = Math.max(...board.nodes.map((n) => n.y + n.h));
-    const bw = Math.max(200, maxX - minX + 120);
-    const bh = Math.max(200, maxY - minY + 120);
-    const nextZoom = Math.max(0.3, Math.min(1.5, Math.min(rect.width / bw, rect.height / bh)));
+    const bw = Math.max(200, maxX - minX + 80);
+    const bh = Math.max(200, maxY - minY + 80);
+    const minZoom = isMobileViewport ? 0.15 : 0.3;
+    const nextZoom = Math.max(minZoom, Math.min(1.5, Math.min(rect.width / bw, rect.height / bh)));
     const nextX = rect.width / 2 - ((minX + maxX) / 2) * nextZoom;
     const nextY = rect.height / 2 - ((minY + maxY) / 2) * nextZoom;
     void execBoard("board.setViewport", { x: nextX, y: nextY, zoom: nextZoom });
-  }, [board, execBoard]);
+  }, [board, execBoard, isMobileViewport]);
+
+  // Auto-fit entire board into mobile viewport width when entering canvas mode
+  useEffect(() => {
+    if (!isMobileViewport || mobileBoardMode !== "canvas") {
+      mobileAutoFittedRef.current = false;
+      return;
+    }
+    if (!board || board.nodes.length === 0 || mobileAutoFittedRef.current) return;
+    const raf = window.requestAnimationFrame(() => {
+      if (canvasRef.current && !mobileAutoFittedRef.current) {
+        mobileAutoFittedRef.current = true;
+        zoomToFit();
+      }
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [board, isMobileViewport, mobileBoardMode, zoomToFit]);
 
   const jumpToNode = (node: BoardNode) => {
     if (!canvasRef.current) return;
@@ -891,6 +922,9 @@ export function BoardEditor({ session }: BoardEditorProps) {
           if (detail.tool) {
             setTool(detail.tool);
             setConnectFrom(null);
+            if (isMobileViewport && (detail.tool === "pen" || detail.tool === "highlighter" || detail.tool === "connect" || detail.tool === "pan")) {
+              setMobileBoardMode("canvas");
+            }
           }
           break;
         case "addNode":
@@ -1415,7 +1449,261 @@ export function BoardEditor({ session }: BoardEditorProps) {
         </div>
       ) : null}
 
-      {/* Spatial Canvas */}
+      {/* Mobile-only compact mode bar (<= 640px): Tarjetas (100% width) vs Lienzo (auto-fit) */}
+      {isMobileViewport ? (
+        <div className="ccr-board-mob-bar" role="toolbar" aria-label="Vista móvil del tablero">
+          <div className="ccr-board-mob-seg" role="tablist">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mobileBoardMode === "cards"}
+              data-active={mobileBoardMode === "cards" || undefined}
+              onClick={() => setMobileBoardMode("cards")}
+            >
+              Tarjetas ({sortedNodes.length})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mobileBoardMode === "canvas"}
+              data-active={mobileBoardMode === "canvas" || undefined}
+              onClick={() => setMobileBoardMode("canvas")}
+            >
+              Lienzo
+            </button>
+          </div>
+          {mobileBoardMode === "cards" ? (
+            <button
+              type="button"
+              className="ccr-board-mob-btn ccr-board-mob-btn--accent"
+              onClick={() => void addNode("note")}
+            >
+              + Nota
+            </button>
+          ) : (
+            <div className="ccr-board-mob-zoom">
+              <button
+                type="button"
+                className="ccr-board-mob-btn"
+                onClick={zoomToFit}
+              >
+                Encuadrar
+              </button>
+              <button
+                type="button"
+                className="ccr-board-mob-btn"
+                aria-label="Alejar zoom"
+                onClick={() => void execBoard("board.setViewport", { zoom: Math.max(0.15, vp.zoom - 0.12) })}
+              >
+                −
+              </button>
+              <span className="ccr-board-mob-pct">{Math.round(vp.zoom * 100)}%</span>
+              <button
+                type="button"
+                className="ccr-board-mob-btn"
+                aria-label="Acercar zoom"
+                onClick={() => void execBoard("board.setViewport", { zoom: Math.min(2.4, vp.zoom + 0.12) })}
+              >
+                +
+              </button>
+            </div>
+          )}
+        </div>
+      ) : null}
+
+      {/* Mobile 100%-Width Responsive Card Feed (<= 640px) */}
+      {isMobileViewport && mobileBoardMode === "cards" ? (
+        <div className="ccr-board-mob-feed" aria-label="Contenido completo del tablero">
+          {searchOpen ? (
+            <div className="ccr-board-mob-search">
+              <input
+                className="ccr-mini-input"
+                style={{ flex: 1, minWidth: 0 }}
+                placeholder="Filtrar tarjetas del tablero…"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+              <button type="button" className="ccr-keycap" onClick={() => { setSearchQuery(""); setSearchOpen(false); }}>
+                ×
+              </button>
+            </div>
+          ) : null}
+
+          {(searchQuery.trim() ? searchMatches : [...sortedNodes].sort((a, b) => a.y - b.y || a.x - b.x)).map((node) => {
+            const linkedMeta = node.linkedModule ? MODULES_META[node.linkedModule] : null;
+            const isSelected = selectedIds.includes(node.id);
+            const checkDoneCount = (node.checklist ?? []).filter((c) => c.done).length;
+            const checkTotal = (node.checklist ?? []).length;
+            const outgoingEdges = (board?.edges ?? []).filter((e) => e.from === node.id);
+
+            return (
+              <article
+                key={node.id}
+                className="ccr-board-mob-card"
+                data-kind={node.kind}
+                data-selected={isSelected || undefined}
+                style={
+                  {
+                    background: node.bgColor ?? undefined,
+                    color: node.bgColor ? "#14171f" : undefined,
+                    "--node-accent": node.accent || "#FF5A36",
+                  } as CSSProperties
+                }
+                onClick={() => setSelectedIds([node.id])}
+              >
+                <div className="ccr-board-mob-card-head">
+                  {node.kind === "task" ? (
+                    <input
+                      type="checkbox"
+                      checked={Boolean(node.checked)}
+                      onChange={(e) =>
+                        void execBoard("board.updateNode", { id: node.id, checked: e.target.checked })
+                      }
+                    />
+                  ) : null}
+                  {linkedMeta ? <SuiteIcon icon={linkedMeta.iconName} size={18} /> : null}
+                  <input
+                    className="ccr-board-input"
+                    defaultValue={node.title}
+                    onBlur={(e) => {
+                      if (e.target.value !== node.title) {
+                        void execBoard("board.updateNode", { id: node.id, title: e.target.value });
+                      }
+                    }}
+                  />
+                  <span className="ccr-board-mob-kind">{node.kind}</span>
+                  <button
+                    type="button"
+                    className="ccr-channel-close"
+                    title="Eliminar"
+                    aria-label="Eliminar tarjeta"
+                    onClick={(ev) => {
+                      ev.stopPropagation();
+                      void execBoard("board.deleteNode", { id: node.id });
+                    }}
+                  >
+                    ×
+                  </button>
+                </div>
+
+                {node.kind === "image" && node.imageDataUrl ? (
+                  <img
+                    src={node.imageDataUrl}
+                    alt={node.title}
+                    style={{ width: "100%", maxHeight: "220px", objectFit: "contain", borderRadius: "6px" }}
+                  />
+                ) : null}
+
+                {node.kind === "checklist" ? (
+                  <div className="ccr-board-checklist">
+                    {checkTotal > 0 ? (
+                      <div className="ccr-board-progress">
+                        <div style={{ width: `${Math.round((checkDoneCount / checkTotal) * 100)}%` }} />
+                      </div>
+                    ) : null}
+                    {(node.checklist ?? []).map((item) => (
+                      <label key={item.id} className="ccr-board-check-row">
+                        <input
+                          type="checkbox"
+                          checked={item.done}
+                          onChange={(e) => {
+                            const updated = (node.checklist ?? []).map((it) =>
+                              it.id === item.id ? { ...it, done: e.target.checked } : it,
+                            );
+                            void execBoard("board.updateNode", { id: node.id, checklist: updated });
+                          }}
+                        />
+                        <span style={{ textDecoration: item.done ? "line-through" : "none", flex: 1 }}>
+                          {item.text}
+                        </span>
+                      </label>
+                    ))}
+                    <div style={{ display: "flex", gap: "4px", marginTop: "4px" }}>
+                      <input
+                        className="ccr-mini-input"
+                        style={{ flex: 1 }}
+                        placeholder="+ Añadir ítem…"
+                        value={newCheckInputs[node.id] ?? ""}
+                        onChange={(e) =>
+                          setNewCheckInputs((prev) => ({ ...prev, [node.id]: e.target.value }))
+                        }
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            const txt = (newCheckInputs[node.id] ?? "").trim();
+                            if (!txt) return;
+                            const nextList = [
+                              ...(node.checklist ?? []),
+                              { id: `chk-${Date.now()}`, text: txt, done: false },
+                            ];
+                            setNewCheckInputs((prev) => ({ ...prev, [node.id]: "" }));
+                            void execBoard("board.updateNode", { id: node.id, checklist: nextList });
+                          }
+                        }}
+                      />
+                    </div>
+                  </div>
+                ) : (
+                  <textarea
+                    className="ccr-board-body ccr-board-mob-textarea"
+                    rows={3}
+                    defaultValue={node.body}
+                    onBlur={(e) => {
+                      if (e.target.value !== node.body) {
+                        void execBoard("board.updateNode", { id: node.id, body: e.target.value });
+                      }
+                    }}
+                  />
+                )}
+
+                {node.linkedPath || node.linkedModule ? (
+                  <button
+                    type="button"
+                    className="ccr-keycap"
+                    onClick={(ev) => {
+                      ev.stopPropagation();
+                      if (node.linkedPath && isTauriRuntime()) {
+                        void openFilePath(node.linkedPath);
+                      } else if (node.linkedModule) {
+                        void activateModuleChannel(node.linkedModule);
+                      }
+                    }}
+                  >
+                    Abrir en {linkedMeta?.name ?? "Estación"}
+                  </button>
+                ) : null}
+
+                {outgoingEdges.length > 0 ? (
+                  <div className="ccr-board-mob-edges">
+                    {outgoingEdges.map((edge) => {
+                      const target = board?.nodes.find((n) => n.id === edge.to);
+                      if (!target) return null;
+                      return (
+                        <span key={edge.id} className="ccr-board-mob-edge-chip">
+                          → {target.title}{edge.label ? ` (${edge.label})` : ""}
+                        </span>
+                      );
+                    })}
+                  </div>
+                ) : null}
+              </article>
+            );
+          })}
+
+          {sortedNodes.length === 0 ? (
+            <div className="ccr-board-mob-empty">
+              <p>Este tablero aún no tiene tarjetas.</p>
+              <button
+                type="button"
+                className="ccr-board-mob-btn ccr-board-mob-btn--accent"
+                onClick={() => void addNode("note")}
+              >
+                + Crear primera nota
+              </button>
+            </div>
+          ) : null}
+        </div>
+      ) : (
+      /* Spatial Canvas */
       <div
         ref={canvasRef}
         className="ccr-board-canvas"
@@ -1820,6 +2108,7 @@ export function BoardEditor({ session }: BoardEditorProps) {
           </div>
         ) : null}
       </div>
+      )}
     </div>
   );
 }
