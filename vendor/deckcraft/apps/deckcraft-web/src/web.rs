@@ -65,6 +65,10 @@ pub fn start() {
                     if app_bridge.is_some() || query_param("chrome").as_deref() == Some("notitlebar") {
                         app.hide_title_bar = true;
                     }
+                    if query_param("mobile").as_deref() == Some("1") {
+                        app.mobile_mode = true;
+                        app.hide_title_bar = true;
+                    }
                     if let Some(theme_mode) = query_param("theme") {
                         match theme_mode.trim().to_ascii_lowercase().as_str() {
                             "dark" => {

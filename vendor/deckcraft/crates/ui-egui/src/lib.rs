@@ -298,6 +298,7 @@ pub struct SlideApp {
     pub integrated_titlebar: bool,
     /// Hide the in-app title bar when hosted inside a parent station like Nido.
     pub hide_title_bar: bool,
+    pub mobile_mode: bool,
     /// The File tab's full-window view (Backstage). Over a presentation it replaces the ribbon,
     /// slides and status bar until Esc or Back; with nothing open it is the start screen. Opening,
     /// creating or closing a presentation leaves it.

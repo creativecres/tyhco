@@ -1,4 +1,4 @@
-const BUILD_VER = "20261225-slim1";
+const BUILD_VER = "20261225-mob1";
 const CACHE_NAME = "tyhco-wasm-v2";
 const DISPLAY_NAME = "Hormiga";
 const APP_ID = "hormiga";
@@ -7,7 +7,7 @@ const WASM_MIME = "application/wasm";
 (function tuneCanvasDpr() {
   try {
     const rawDpr = window.devicePixelRatio || 1;
-    let cap = 1.25;
+    let cap = window.innerWidth <= 640 ? 1.0 : 1.25;
     const c = document.createElement("canvas");
     const gl = c.getContext("webgl2") || c.getContext("webgl");
     if (gl) {
@@ -28,7 +28,7 @@ const WASM_MIME = "application/wasm";
   } catch {}
 })();
 
-import init from "./app.js?v=20261225-slim1";
+import init from "./app.js?v=20261225-mob1";
 import { installTouchBridge } from "../touch-bridge.js?v=20261225-touch2";
 
 installTouchBridge("gridcraft_canvas");

@@ -164,7 +164,8 @@ export function EmbeddedCraftHost({
 
   const meta = MODULES_META[session.module];
   const initialThemeParam = initialThemeRef.current === "nocturne" ? "dark" : "light";
-  const iframeSrc = `${mountPath}?host=parent&author=CreativeCR${extraQuery}${forceWebgl ? "&webgl" : ""}&theme=${initialThemeParam}&v=20261225-slim1&r=${reloadNonce}`;
+  const isMobileViewport = typeof window !== "undefined" && window.innerWidth <= 640;
+  const iframeSrc = `${mountPath}?host=parent&author=CreativeCR${extraQuery}${forceWebgl ? "&webgl" : ""}${isMobileViewport ? "&mobile=1" : ""}&theme=${initialThemeParam}&v=20261225-mob1&r=${reloadNonce}`;
 
   useEffect(() => {
     cancelWasmPrefetch(session.module);
@@ -283,13 +284,6 @@ export function EmbeddedCraftHost({
           statusMessage: `${moduleTitle} listo (motor completo WASM)`,
         });
         onReadyRef.current?.(cur.id);
-
-        if (cur.module === "yiguirro" && window.innerWidth <= 640) {
-          const api = getPageApi(frameWin, appId);
-          if (api?.execute) {
-            void api.execute("ui.collapseRibbon", {}).catch(() => {});
-          }
-        }
 
         if (builtInAutosaveRef.current) {
           const dKey = buildDraftKey(cur.module, cur.id, cur.path);

@@ -144,6 +144,11 @@ pub fn start() {
                     if app_bridge.is_some() || query_param("chrome").as_deref() == Some("notitlebar") {
                         app.hide_title_bar = true;
                     }
+                    if query_param("mobile").as_deref() == Some("1") {
+                        app.mobile_mode = true;
+                        app.hide_title_bar = true;
+                        app.session.view.ruler = false;
+                    }
                     app.tell_about_font_downloads();
                     // A region chosen in File › Options replaces the browser's for the first blank
                     // document too (#838).

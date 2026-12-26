@@ -103,7 +103,7 @@ impl WordApp {
                 },
             )
             .top(
-                Slot::new("ribbon").size(SlotSize::Content),
+                Slot::new("ribbon").size(SlotSize::Content).visible(!self.mobile_mode),
                 |_| None,
                 |ui, _cx, app: &mut WordApp| {
                     if !stale(app) {
@@ -114,7 +114,7 @@ impl WordApp {
             // As tall as the bar: a failure's line under the message puts Install below the first line, and a slot of
             // the default size (one options bar high) clips it, so a press on it reached nothing.
             .top(Slot::new("languagePack").size(SlotSize::Content).visible(language_packs::bar_offer(self)), |_| None, language_packs::pack_bar)
-            .status(true, |_| None, chrome::status_bar::show)
+            .status(!self.mobile_mode, |_| None, chrome::status_bar::show)
             .body(|ui, _cx, app: &mut WordApp| {
                 if !app.has_document() || stale(app) {
                     return;

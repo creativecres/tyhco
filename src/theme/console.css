@@ -1591,7 +1591,10 @@ a {
 
   .ccr-rail,
   .ccr-telemetry,
-  .ccr-yig-studio-bar {
+  .ccr-yig-studio-bar,
+  .ccr-tucan-modebar,
+  .ccr-board-ribbon,
+  .colibri-ribbon {
     display: none;
   }
 

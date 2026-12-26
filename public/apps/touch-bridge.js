@@ -326,6 +326,11 @@ export function installTouchBridge(canvasId) {
 
   canvas.addEventListener("pointerup", (ev) => finishPointer(ev, false), { capture: true });
   canvas.addEventListener("pointercancel", (ev) => finishPointer(ev, true), { capture: true });
+  canvas.addEventListener("lostpointercapture", (ev) => {
+    if (activePointers.has(ev.pointerId)) {
+      finishPointer(ev, true);
+    }
+  });
 
   // Prevent browser default actions from hijacking standard Microsoft Office shortcuts
   // while letting every event continue straight into eframe/egui (never stopPropagation,

@@ -76,6 +76,10 @@ pub fn start() {
                             _ => {}
                         }
                     }
+                    if query_param("mobile").as_deref() == Some("1") {
+                        app.mobile_mode = true;
+                        app.chrome.title_bar = false;
+                    }
                     app.ui.language = gridcraft_ui_egui::i18n::Language::Es;
                     // Preferences from an earlier visit (#1562), as the desktop app reads `ui.json`
                     // and `prefs.json`; a saved language replaces the browser's.

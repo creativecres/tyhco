@@ -85,6 +85,7 @@ impl SlideApp {
             palette: None,
             integrated_titlebar: false,
             hide_title_bar: false,
+            mobile_mode: false,
             backstage: None,
             pending_urls: vec![],
             print_previews: files::PrintPreviews::default(),
@@ -319,7 +320,7 @@ impl SlideApp {
         if !self.hide_title_bar {
             ribbon::title_bar(self, ui);
         }
-        if self.backstage.is_none() && self.session.active().is_some() {
+        if self.backstage.is_none() && self.session.active().is_some() && !self.mobile_mode {
             ribbon::show(self, ui);
             status::status_bar(self, ui);
         }
@@ -343,10 +344,12 @@ impl SlideApp {
                     if self.ui.pane.is_some() {
                         panes::show(self, ui);
                     }
-                    if self.ui.view == ViewMode::Outline {
-                        sorter::outline_pane(self, ui);
-                    } else {
-                        thumbs::show(self, ui);
+                    if !self.mobile_mode {
+                        if self.ui.view == ViewMode::Outline {
+                            sorter::outline_pane(self, ui);
+                        } else {
+                            thumbs::show(self, ui);
+                        }
                     }
                     egui::CentralPanel::default().frame(egui::Frame::NONE.fill(t.canvas)).show(ui, |ui| {
                         if self.ui.notes {

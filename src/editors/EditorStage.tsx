@@ -45,13 +45,21 @@ function renderEditor(session: SessionSummary) {
  * like ECharts (~1 MB) never block initial page load.
  */
 export function EditorStage({ sessions, activeSessionId, visible }: EditorStageProps) {
+  // On mobile phones (<=640px), mounting 2-3 simultaneous WASM/WebGL2 iframes
+  // consumes 350+ MB RAM and stalls/freezes the browser tab. Only mount the active
+  // session on phones; desktop (>640px) keeps all sessions mounted for 0 ms switching.
+  const isCompactMobile = typeof window !== "undefined" && window.innerWidth <= 640;
+  const renderedSessions = isCompactMobile
+    ? sessions.filter((s) => visible && s.id === activeSessionId)
+    : sessions;
+
   return (
     <div
       className="ccr-stage-deck"
       data-visible={visible}
       aria-hidden={!visible}
     >
-      {sessions.map((session) => {
+      {renderedSessions.map((session) => {
         const isCurrent = visible && session.id === activeSessionId;
         return (
           <div

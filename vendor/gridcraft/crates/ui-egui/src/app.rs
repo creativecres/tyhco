@@ -91,6 +91,7 @@ impl SheetApp {
             updates_rt: Default::default(),
             framework_dialogs: Default::default(),
             framework_host: crate::framework::host(),
+            mobile_mode: false,
         }
     }
 
@@ -230,14 +231,16 @@ impl SheetApp {
             // File tab: the Backstage view replaces everything below the title bar.
             backstage::show(self, ui);
         } else {
-            ribbon::show(self, ui);
+            if !self.mobile_mode {
+                ribbon::show(self, ui);
+            }
             widgets::notice_bar(self, ui);
             // Python mode edits only in the formula bar: it shows while a Python edit is open,
             // also when the preference hides it.
             if self.session.prefs.formula_bar || self.editor.as_ref().is_some_and(|e| e.python) {
                 formula_bar::show(self, ui);
             }
-            if self.ui.status_bar {
+            if self.ui.status_bar && !self.mobile_mode {
                 tabs::status_bar(self, ui);
             }
             tabs::sheet_tabs(self, ui);

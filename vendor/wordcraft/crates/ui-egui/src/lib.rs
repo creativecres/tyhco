@@ -474,6 +474,7 @@ pub struct WordApp {
     pub quit_requested: bool,
     pub autosave: bool,
     pub hide_title_bar: bool,
+    pub mobile_mode: bool,
     /// The document's fonts that aren't installed, for the status bar and the font box, and the
     /// layout they were read from.
     pub missing_fonts: crate::chrome::MissingFontsMemo,

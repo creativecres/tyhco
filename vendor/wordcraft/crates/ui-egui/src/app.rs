@@ -212,6 +212,7 @@ impl WordApp {
             quit_requested: false,
             autosave: true,
             hide_title_bar: false,
+            mobile_mode: false,
             zotero: zotero::ZoteroLink::default(),
             ctx: None,
             ime_origin: false,
