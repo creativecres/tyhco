@@ -164,7 +164,19 @@ export function EmbeddedCraftHost({
 
   const meta = MODULES_META[session.module];
   const initialThemeParam = initialThemeRef.current === "nocturne" ? "dark" : "light";
-  const isMobileViewport = typeof window !== "undefined" && window.innerWidth <= 640;
+  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(
+    () => typeof window !== "undefined" && window.matchMedia("(max-width: 640px)").matches,
+  );
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(max-width: 640px)");
+    const onChange = (ev: MediaQueryListEvent) => setIsMobileViewport(ev.matches);
+    setIsMobileViewport(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
   const iframeSrc = `${mountPath}?host=parent&author=CreativeCR${extraQuery}${forceWebgl ? "&webgl" : ""}${isMobileViewport ? "&mobile=1" : ""}&theme=${initialThemeParam}&v=20261225-mob1&r=${reloadNonce}`;
 
   useEffect(() => {
