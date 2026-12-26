@@ -258,6 +258,55 @@ export function ColibriEditor({ session }: ColibriEditorProps) {
     [session.id],
   );
 
+  // MobileAppBar Aa tool sheet actions for Colibrí BI
+  useEffect(() => {
+    const onAction = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ sessionId: string; action: string; kind?: BiVisualKind }>).detail;
+      if (!detail || detail.sessionId !== session.id) return;
+      switch (detail.action) {
+        case "addVisual":
+          if (detail.kind) {
+            const page = project.pages.find((p) => p.id === activePageId) ?? project.pages[0];
+            if (page) {
+              const vis = createDefaultVisual(project, detail.kind);
+              mutateProject((prev) => ({
+                ...prev,
+                pages: prev.pages.map((p) =>
+                  p.id === page.id ? { ...p, visuals: [...p.visuals, vis] } : p,
+                ),
+              }));
+              setSelectedVisualId(vis.id);
+              setViewMode("report");
+            }
+          }
+          break;
+        case "importCsv":
+          setImportModalOpen(true);
+          break;
+        case "viewReport":
+          setViewMode("report");
+          break;
+        case "viewData":
+          setViewMode("data");
+          break;
+        case "viewModel":
+          setViewMode("model");
+          break;
+        case "viewQuery":
+          setViewMode("query");
+          break;
+        case "toggleFilters":
+          setFiltersOpen((v) => !v);
+          break;
+        case "toggleData":
+          setDataOpen((v) => !v);
+          break;
+      }
+    };
+    window.addEventListener("tyhco:colibri-action", onAction);
+    return () => window.removeEventListener("tyhco:colibri-action", onAction);
+  }, [activePageId, mutateProject, project, session.id]);
+
   const activePage = useMemo(
     () => project.pages.find((p) => p.id === activePageId) ?? project.pages[0] ?? null,
     [activePageId, project.pages],

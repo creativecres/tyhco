@@ -2738,6 +2738,7 @@
 /* --- Lienzos táctiles e interacción sin delay en editores --- */
 .ccr-spatial-canvas,
 .ccr-colibri-model-canvas,
+.ccr-board-canvas,
 .ccr-board-viewport {
   touch-action: none;
   -webkit-user-select: none;
@@ -2766,5 +2767,33 @@
   .ccr-hor-action-row button,
   .ccr-board-toolbar button {
     min-height: 40px;
+  }
+}
+
+/* ============================================================================
+   MODO MÓVIL (<= 640px) — Tablero de Misión (BRD) estilo pizarra móvil limpia
+   Escritorio y tablets (> 640px) permanecen 100% intactos.
+   ============================================================================ */
+@media (max-width: 640px) {
+  .ccr-board-ribbon {
+    display: none !important;
+  }
+
+  .ccr-board-minimap {
+    display: none !important;
+  }
+
+  .ccr-board-edge-bar,
+  .ccr-board-search {
+    left: 8px !important;
+    right: 8px !important;
+    transform: none !important;
+    max-width: calc(100vw - 16px) !important;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .ccr-board-node {
+    touch-action: none;
   }
 }

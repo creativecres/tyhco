@@ -664,7 +664,11 @@ export function BoardEditor({ session }: BoardEditorProps) {
       return;
     }
 
-    const shouldPan = tool === "pan" || ev.button === 1 || ev.altKey;
+    const shouldPan =
+      tool === "pan" ||
+      ev.button === 1 ||
+      ev.altKey ||
+      (ev.pointerType === "touch" && tool === "select");
     if (shouldPan) {
       const startX = ev.clientX;
       const startY = ev.clientY;
@@ -868,6 +872,79 @@ export function BoardEditor({ session }: BoardEditorProps) {
       triggerDownloadText(`${board.title || "tablero"}.md`, res.markdown, "text/markdown;charset=utf-8");
     }
   };
+
+  // MobileAppBar Aa tool sheet & top-bar actions for Tablero (BRD)
+  useEffect(() => {
+    const onAction = (ev: Event) => {
+      const detail = (
+        ev as CustomEvent<{
+          sessionId: string;
+          action: string;
+          tool?: BoardTool;
+          kind?: BoardNodeKind;
+          shapeKind?: string;
+        }>
+      ).detail;
+      if (!detail || detail.sessionId !== session.id) return;
+      switch (detail.action) {
+        case "setTool":
+          if (detail.tool) {
+            setTool(detail.tool);
+            setConnectFrom(null);
+          }
+          break;
+        case "addNode":
+          if (detail.kind) {
+            void addNode(detail.kind, detail.shapeKind ? { shapeKind: detail.shapeKind } : undefined);
+          }
+          break;
+        case "undo":
+          void execBoard("board.undo");
+          break;
+        case "redo":
+          void execBoard("board.redo");
+          break;
+        case "duplicate":
+          selectedIds.forEach((id) => void execBoard("board.duplicateNode", { id }));
+          break;
+        case "delete":
+          if (selectedEdgeId) {
+            void execBoard("board.disconnect", { id: selectedEdgeId });
+            setSelectedEdgeId(null);
+          } else if (selectedIds.length > 0) {
+            selectedIds.forEach((id) => void execBoard("board.deleteNode", { id }));
+            setSelectedIds([]);
+          }
+          break;
+        case "search":
+          setSearchOpen((v) => !v);
+          break;
+        case "zoomToFit":
+          zoomToFit();
+          break;
+        case "zoomIn":
+          void execBoard("board.setViewport", { zoom: Math.min(2.4, vp.zoom + 0.15) });
+          break;
+        case "zoomOut":
+          void execBoard("board.setViewport", { zoom: Math.max(0.25, vp.zoom - 0.15) });
+          break;
+        case "toggleSnap":
+          setSnapGrid((g) => !g);
+          break;
+        case "clearStrokes":
+          void execBoard("board.clearStrokes");
+          break;
+        case "exportPng":
+          if (board) void exportBoardAsPng(board, effectiveBox);
+          break;
+        case "importDoc":
+          void handleImportWorkspaceClick();
+          break;
+      }
+    };
+    window.addEventListener("tyhco:board-action", onAction);
+    return () => window.removeEventListener("tyhco:board-action", onAction);
+  });
 
   return (
     <div className="ccr-editor-shell">

@@ -101,6 +101,59 @@ const TUCAN_TOOLS: Record<ToolTab, ToolAction[]> = {
   ],
 };
 
+const COLIBRI_TOOLS: Record<ToolTab, ToolAction[]> = {
+  inicio: [
+    { label: "+ KPI", icon: "ph:sparkle", cmd: "colibri:addVisual", params: { kind: "kpi" } },
+    { label: "+ Columnas", icon: "ph:chart-bar", cmd: "colibri:addVisual", params: { kind: "column" } },
+    { label: "+ Dona", icon: "ph:chart-donut", cmd: "colibri:addVisual", params: { kind: "donut" } },
+    { label: "+ Tabla", icon: "ph:table", cmd: "colibri:addVisual", params: { kind: "table" } },
+    { label: "+ Filtro", icon: "ph:funnel", cmd: "colibri:addVisual", params: { kind: "slicer" } },
+    { label: "Importar CSV", icon: "ph:file-csv", cmd: "colibri:importCsv" },
+  ],
+  insertar: [
+    { label: "Línea", icon: "ph:chart-line", cmd: "colibri:addVisual", params: { kind: "line" } },
+    { label: "Barras", icon: "ph:chart-bar-horizontal", cmd: "colibri:addVisual", params: { kind: "bar" } },
+    { label: "Dispersión", icon: "ph:chart-scatter", cmd: "colibri:addVisual", params: { kind: "scatter" } },
+    { label: "Nota", icon: "ph:note", cmd: "colibri:addVisual", params: { kind: "textbox" } },
+  ],
+  vista: [
+    { label: "Informe", icon: "ph:presentation-chart", cmd: "colibri:viewReport" },
+    { label: "Tabla datos", icon: "ph:database", cmd: "colibri:viewData" },
+    { label: "Modelo", icon: "ph:git-branch", cmd: "colibri:viewModel" },
+    { label: "Filtros", icon: "ph:funnel-simple", cmd: "colibri:toggleFilters" },
+  ],
+};
+
+const BOARD_TOOLS: Record<ToolTab, ToolAction[]> = {
+  inicio: [
+    { label: "Seleccionar", icon: "ph:cursor-click", cmd: "board:setTool", params: { tool: "select" } },
+    { label: "Mano", icon: "ph:hand-palm", cmd: "board:setTool", params: { tool: "pan" } },
+    { label: "Conectar", icon: "ph:git-branch", cmd: "board:setTool", params: { tool: "connect" } },
+    { label: "Lápiz", icon: "ph:pencil-simple", cmd: "board:setTool", params: { tool: "pen" } },
+    { label: "Resaltador", icon: "ph:highlighter", cmd: "board:setTool", params: { tool: "highlighter" } },
+    { label: "Duplicar", icon: "ph:copy", cmd: "board:duplicate" },
+    { label: "Eliminar", icon: "ph:trash", cmd: "board:delete" },
+  ],
+  insertar: [
+    { label: "+ Nota", icon: "ph:note", cmd: "board:addNode", params: { kind: "note" } },
+    { label: "+ Checklist", icon: "ph:check-circle", cmd: "board:addNode", params: { kind: "checklist" } },
+    { label: "+ Tarea", icon: "ph:list-checks", cmd: "board:addNode", params: { kind: "task" } },
+    { label: "+ Marco", icon: "ph:frame-corners", cmd: "board:addNode", params: { kind: "group" } },
+    { label: "+ Texto", icon: "ph:text-t", cmd: "board:addNode", params: { kind: "text" } },
+    { label: "+ KPI", icon: "ph:sparkle", cmd: "board:addNode", params: { kind: "metric" } },
+    { label: "+ Caja", icon: "ph:shapes", cmd: "board:addNode", params: { kind: "shape", shapeKind: "rounded" } },
+    { label: "+ Portal", icon: "ph:link", cmd: "board:addNode", params: { kind: "fileLink" } },
+  ],
+  vista: [
+    { label: "Encuadrar", icon: "ph:arrows-out-line-horizontal", cmd: "board:zoomToFit" },
+    { label: "Zoom +", icon: "ph:plus", cmd: "board:zoomIn" },
+    { label: "Zoom −", icon: "ph:minus", cmd: "board:zoomOut" },
+    { label: "Imán 20px", icon: "ph:magnet", cmd: "board:toggleSnap" },
+    { label: "Limpiar tinta", icon: "ph:eraser", cmd: "board:clearStrokes" },
+    { label: "Exportar PNG", icon: "ph:export", cmd: "board:exportPng" },
+  ],
+};
+
 export function MobileAppBar() {
   const viewMode = useSuiteStore((s) => s.viewMode);
   const sessions = useSuiteStore((s) => s.sessions);
@@ -149,6 +202,26 @@ export function MobileAppBar() {
         if (bridge) {
           await bridge.runPageCommand(cmd, params ?? {});
         }
+      } else if (activeSession.module === "colibri" && cmd.startsWith("colibri:")) {
+        window.dispatchEvent(
+          new CustomEvent("tyhco:colibri-action", {
+            detail: {
+              sessionId: activeSession.id,
+              action: cmd.slice("colibri:".length),
+              ...(params ?? {}),
+            },
+          }),
+        );
+      } else if (activeSession.module === "board" && cmd.startsWith("board:")) {
+        window.dispatchEvent(
+          new CustomEvent("tyhco:board-action", {
+            detail: {
+              sessionId: activeSession.id,
+              action: cmd.slice("board:".length),
+              ...(params ?? {}),
+            },
+          }),
+        );
       } else if (activeSession.module === "board") {
         await boardApi.executeCommand(activeSession.id, cmd, params ?? {});
       }
@@ -169,6 +242,8 @@ export function MobileAppBar() {
   const handleSearch = () => {
     if (isWasmModule) {
       void runModuleCmd("edit.find");
+    } else if (activeSession?.module === "board") {
+      void runModuleCmd("board:search");
     } else {
       setCommandPaletteOpen(true);
     }
@@ -177,7 +252,7 @@ export function MobileAppBar() {
   const handleUndo = () => {
     if (!activeSession) return;
     if (activeSession.module === "board") {
-      void runModuleCmd("board.undo");
+      void runModuleCmd("board:undo");
     } else if (isWasmModule) {
       void runModuleCmd("edit.undo");
     }
@@ -186,7 +261,7 @@ export function MobileAppBar() {
   const handleRedo = () => {
     if (!activeSession) return;
     if (activeSession.module === "board") {
-      void runModuleCmd("board.redo");
+      void runModuleCmd("board:redo");
     } else if (isWasmModule) {
       void runModuleCmd("edit.redo");
     }
@@ -199,7 +274,11 @@ export function MobileAppBar() {
         ? HORMIGA_TOOLS
         : activeSession?.module === "tucan"
           ? TUCAN_TOOLS
-          : null;
+          : activeSession?.module === "colibri"
+            ? COLIBRI_TOOLS
+            : activeSession?.module === "board"
+              ? BOARD_TOOLS
+              : null;
 
   const visibleModules = standaloneModule ? [standaloneModule] : MODULE_ORDER;
 
